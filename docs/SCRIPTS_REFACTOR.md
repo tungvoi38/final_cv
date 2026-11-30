@@ -160,6 +160,10 @@ manifest is an audit aid, not permission to bypass a frozen execution gate.
 
 ## Status and unresolved limitations
 
+This table records the refactor handoff. The later [local reproduction check](KURO_REPRODUCTION.md)
+locates the archived 15-epoch generator and the three OOF audit files, and verifies
+planning and saved-result audit on the research machine.
+
 | Item | Status / limitation |
 |---|---|
 | Script reorganization, imports, docs, shared I/O | Implemented and CPU-tested; not merged/integrated |

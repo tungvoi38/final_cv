@@ -52,8 +52,20 @@ def optima(curve):
 
 
 def validated_bias(out, directory, recipe, selection, selection_path):
-    biases = load_bias_lock(directory, selection, selection_path, NO_TTA_BASELINE)
     counts_file = directory / "validation_confusion_eoa_flip_tta.npz"
+    if recipe is None:
+        lock = load_json(directory / "bias_selection.json")
+        if (
+            lock["split"] != "validation"
+            or lock["selection_sha256"] != digest(selection_path)
+            or lock["validation_confusion_sha256"][counts_file.name] != digest(counts_file)
+            or lock["flip_axes"] != [list(axes) for axes in FLIPS]
+            or lock["bias_grid"] != BIASES.tolist()
+        ):
+            raise ValueError("Fresh validation bias lock does not match its inputs")
+        biases = lock["biases"]
+    else:
+        biases = load_bias_lock(directory, selection, selection_path, NO_TTA_BASELINE)
     with np.load(counts_file, allow_pickle=False) as saved:
         np.testing.assert_array_equal(saved["biases"], BIASES)
         events = {event: saved[event] for event in saved.files if event != "biases"}
@@ -62,12 +74,15 @@ def validated_bias(out, directory, recipe, selection, selection_path):
     curve = metrics(events)
     best = optima(curve)
     locked = best[FLOOD_IOU]
-    if BIASES[locked] != biases["eoa_flip_tta"] or BIASES[locked] != recipe["flood_logit_bias"]:
-        raise ValueError("Archived sweep does not reproduce the fixed baseline bias")
-    for key in METRICS:
-        np.testing.assert_allclose(
-            curve[key][locked], recipe["validation_metrics"][key], rtol=0, atol=1e-12, err_msg=key
-        )
+    if BIASES[locked] != biases["eoa_flip_tta"]:
+        raise ValueError("Validation sweep does not reproduce the locked bias")
+    if recipe is not None:
+        if BIASES[locked] != recipe["flood_logit_bias"]:
+            raise ValueError("Archived sweep does not reproduce the fixed baseline bias")
+        for key in METRICS:
+            np.testing.assert_allclose(
+                curve[key][locked], recipe["validation_metrics"][key], rtol=0, atol=1e-12, err_msg=key
+            )
     save_csv(out / "validation_bias_sweep.csv", [metric_row(curve, i) for i in range(len(BIASES))])
     write_json(
         out / "validation_bias_selection.json",
@@ -283,13 +298,27 @@ def save_pr(out, chunks, events, locked):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--validation-dir", required=True, type=Path)
+    parser.add_argument("--fresh", action="store_true",
+                        help="Use selection and validation bias from evaluate_fresh_eoa")
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
-    recipe = load_json(FLIP_TTA_BASELINE)
-    selection_path = Path(recipe["selection"])
-    selection = load_calibrated_selection(recipe, selection_path)
-    if recipe["flip_axes"] != [list(axes) for axes in FLIPS]:
-        raise ValueError("The saved baseline does not use the expected flip views")
+    if args.fresh:
+        recipe = None
+        selection_path = args.validation_dir / "selection.json"
+        selection = load_json(selection_path)
+        settings = selection["training"]
+        if selection["selection_metric"] != "validation_pooled_miou":
+            raise ValueError("Expected a validation-selected EoA")
+        for member in selection["sma"]:
+            if digest(Path(member["checkpoint"])) != member["sha256"]:
+                raise ValueError("Fresh EoA checkpoint changed after validation")
+    else:
+        recipe = load_json(FLIP_TTA_BASELINE)
+        selection_path = Path(recipe["selection"])
+        selection = load_calibrated_selection(recipe, selection_path)
+        settings = selection["protocol"]["training"]
+        if recipe["flip_axes"] != [list(axes) for axes in FLIPS]:
+            raise ValueError("The saved baseline does not use the expected flip views")
     args.out.mkdir(parents=True, exist_ok=False)
     locked = validated_bias(args.out, args.validation_dir, recipe, selection, selection_path)
     write_json(
@@ -297,7 +326,7 @@ def main():
         {
             "checkpoint_members": selection["sma"],
             "selection_sha256": digest(selection_path),
-            "recipe_sha256": digest(FLIP_TTA_BASELINE),
+            "recipe_sha256": digest(FLIP_TTA_BASELINE) if recipe is not None else None,
             "flip_axes": FLIPS,
             "bias_grid": BIASES.tolist(),
             "bias_ties": "nearest zero, then lower bias",
@@ -312,7 +341,6 @@ def main():
     )
     seed_everything(42)
     device = torch.device("cuda")
-    settings = selection["protocol"]["training"]
     archive = RawArchive(settings["raw"])
     loader = DataLoader(
         KuroDataset(archive, "test"),

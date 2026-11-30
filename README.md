@@ -10,22 +10,17 @@ on the research machine; this checkout does not include data, weights or predict
 
 ## Start here
 
-Follow the [project runbook](scripts/SCRIPT_PROJECT/README.md) in this order:
+To train on a new machine and run diagnostics on your own checkpoints, follow the
+[from-raw quickstart](docs/KURO_FROM_RAW.md). It uses the upstream data and
+pretrained backbone and creates all run files locally.
 
-**01 Data Preparation → 02 Vanilla ERM → 03 Model Stabilization →
-04 Threshold Diagnosis → 05 OOF Cross-Fitting → 06 Decision Optimization →
-07 Evaluation and Analysis.**
+For replay with the research machine's saved runs, see the
+[archived-run guide](docs/KURO_REPRODUCTION.md).
 
-The runbook gives Linux/Bash commands, required inputs, outputs and reuse paths,
-including [machine-specific paths](scripts/SCRIPT_PROJECT/README.md#các-đường-dẫn-bạn-cần-sửa)
-and [embedded historical paths](scripts/SCRIPT_PROJECT/README.md#đường-dẫn-nhúng-trong-json-đổi-biến-shell-chưa-đủ).
-Changing shell variables alone does not relocate frozen artifacts. Some commands
-require the original path layout and source snapshot; this is not a complete
-from-scratch reproduction using only the checkout.
-The order describes the report: cross-split threshold analysis in step 04 needs
-the existing OOF caches from step 05, or must wait until they have been generated.
-Read the prerequisite list before launching any command. Installation does not
-automatically run experiments.
+For training and evaluation by stage, use the [project runbook](scripts/SCRIPT_PROJECT/README.md).
+It covers data preparation, Vanilla ERM, SMA/EoA, threshold diagnosis, OOF
+cross-fitting and evaluation. The frozen runs require their archived inputs and
+path layout. Full retraining to historical results remains unverified.
 
 ## Environment
 

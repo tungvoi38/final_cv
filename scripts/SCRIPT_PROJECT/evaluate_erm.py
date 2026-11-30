@@ -44,7 +44,7 @@ from scripts.SCRIPT_PROJECT.train_model import (
     scores,
     seed_everything,
 )
-from scripts.shared.dataset_kuro import CONFIG, KuroDataset, RawArchive
+from scripts.shared.dataset_kuro import CONFIG, KuroDataset, RawArchive, json_hash
 from scripts.shared.utils import dispatch_cli, source_path, write_csv
 
 METRICS = (
@@ -98,6 +98,58 @@ def audit_members(fresh_root=None):
     if tuple(m[0]["seed"] for m in members) != (42, 43, 44):
         raise ValueError("Expected one checkpoint for each seed 42, 43, 44")
     return reference_path, expected, members
+
+
+def audit_new_members(root, seeds):
+    """Validate new runs against each other and the loader that produced them."""
+    shared = None
+    members = []
+    for seed in seeds:
+        run = root / f"{root.name}-seed{seed}"
+        cfg = load_json(run / "config.json")
+        if (
+            cfg["seed"] != seed
+            or cfg["run_id"] != run.name
+            or cfg["input_channels"] != 11
+            or cfg["head"] != "a3"
+            or cfg["train_split"] != "train"
+            or cfg["val_split"] != "validation"
+            or cfg["val_samples"] != 1000
+            or cfg["loader_sha256"] != evaluation_code_hashes()["dataset_kuro.py"]
+        ):
+            raise ValueError(f"{run}: expected a completed A3 run with the installed loader")
+        averaged = cfg.get("averaging") == "sma"
+        recipe = {
+            key: value
+            for key, value in cfg.items()
+            if key not in {"run_id", "seed", "gpu", "train_sample_ids_sha256"}
+        }
+        cfg, summary, manifest = check_run(
+            run,
+            {
+                "training": recipe,
+                "preprocess_hash": json_hash(CONFIG),
+                "augmentation": {"d4": True, "sar_noise": False},
+            },
+            averaged=averaged,
+        )
+        if shared is None:
+            shared = (recipe, manifest)
+        elif shared != (recipe, manifest):
+            raise ValueError(f"{run}: training recipe or dataset manifest differs across seeds")
+        member = freeze_member(run, cfg, summary, kind="online" if averaged else "reference")
+        member["input_channels"] = cfg["input_channels"]
+        member["training_config_sha256"] = digest(run / "config.json")
+        history = run / ("online_history.csv" if averaged else "history.csv")
+        with history.open(newline="", encoding="utf-8") as stream:
+            saved = next(
+                row for row in csv.DictReader(stream) if int(row["epoch"]) == member["epoch"]
+            )
+        log = root / f"{run.name}.log"
+        if not log.is_file() or not log.stat().st_size:
+            raise ValueError(f"Missing training log: {log}")
+        members.append((member, cfg, saved, log))
+    return shared[0], members
 
 
 def validation_summary(by_event, score_groups):
@@ -179,8 +231,8 @@ def evaluate_members(out, reference_path, expected, members, reuse):
         "split": "validation",
         "selection": "validation_pooled_miou",
         "method": "vanilla_erm",
-        "reference_selection": str(reference_path),
-        "reference_selection_sha256": digest(reference_path),
+        "reference_selection": str(reference_path) if reference_path else None,
+        "reference_selection_sha256": digest(reference_path) if reference_path else None,
         "weights_origin": "reused_online_erm_trajectory"
         if reuse
         else "standalone_vanilla_erm_training",
@@ -289,16 +341,29 @@ def individual_main(argv=None):
     sub = parser.add_subparsers(dest="command", required=True)
     for command in ("audit", "evaluate"):
         child = sub.add_parser(command)
-        child.add_argument("--fresh-root", type=Path, help="Use completed standalone training runs")
+        child.add_argument("--fresh-root", type=Path, help="Use completed new training runs")
+        child.add_argument("--seeds", nargs="+", type=int, help="Select a subset for a smoke run")
         if command == "evaluate":
             child.add_argument("--out", type=Path, required=True)
     args = parser.parse_args(argv)
     fresh = args.fresh_root.resolve() if args.fresh_root else None
-    reference, expected, members = audit_members(fresh)
+    if args.seeds and (fresh is None or len(set(args.seeds)) != len(args.seeds)):
+        parser.error("--seeds requires --fresh-root and unique seeds")
+    if fresh is None:
+        reference, expected, members = audit_members()
+    else:
+        reference = None
+        expected, members = audit_new_members(fresh, args.seeds or (42, 43, 44))
     if args.command == "audit":
         print(json.dumps([member for member, *_ in members], indent=2))
     else:
-        evaluate_members(args.out.resolve(), reference, expected, members, reuse=fresh is None)
+        evaluate_members(
+            args.out.resolve(),
+            reference,
+            expected,
+            members,
+            reuse=members[0][0]["weights_key"] == "online_model",
+        )
 
 
 def freeze(selection_path):
