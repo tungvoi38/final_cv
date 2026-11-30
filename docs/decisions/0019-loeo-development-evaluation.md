@@ -10,10 +10,10 @@ proposed_by:
 related_issue: Development-only leave-one-event-out evaluation
 related_pr: not available
 impact:
-  - scripts/loeo_splits.py
-  - scripts/run_unet_loeo.py
-  - scripts/train_unet.py
-  - scripts/unet_sma.py
+  - scripts/shared/splits.py
+  - scripts/SCRIPT_RESEARCH/run_loeo.py
+  - scripts/SCRIPT_PROJECT/train_model.py
+  - scripts/shared/model_sma.py
 ---
 
 ## Context

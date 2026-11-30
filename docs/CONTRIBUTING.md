@@ -42,9 +42,9 @@ uv sync --locked --group dev --no-editable
 uv run --locked --no-editable ruff check .
 uv run --locked --no-editable ruff format --check .
 uv run --locked --no-editable pytest
-uv run --locked --no-editable python scripts/check_governance.py
-uv run --locked --no-editable python scripts/check_governance.py --base origin/main --pr-body pr-body.md
-uv run --locked --no-editable python scripts/generate_report.py
+uv run --locked --no-editable python -m scripts.SCRIPT_PROJECT.repository check
+uv run --locked --no-editable python -m scripts.SCRIPT_PROJECT.repository check --base origin/main --pr-body pr-body.md
+uv run --locked --no-editable python -m scripts.SCRIPT_PROJECT.repository report
 ```
 
 Definition of Done: scope and issue clear; reviewed contracts/ADRs; attribution and

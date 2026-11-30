@@ -10,9 +10,9 @@ proposed_by:
 related_issue: A3 SAR pre-event variability and EoA experiments
 related_pr: not available
 impact:
-  - scripts/train_unet.py
+  - scripts/SCRIPT_PROJECT/train_model.py
   - scripts/compare_unet_sar_delta.py
-  - scripts/evaluate_unet_eoa.py
+  - scripts/SCRIPT_PROJECT/evaluate_eoa.py
 ---
 
 ## Context

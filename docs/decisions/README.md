@@ -20,7 +20,7 @@ and optional approval (reviewer, evidence), supersedes. Required sections are
 Context, Decision, Rationale, Alternatives Considered, Consequences,
 Testing / Verification, Approval Status. Unknown attribution is explicitly unknown.
 
-Protected paths are conservatively flagged by `scripts/check_governance.py`.
+Protected paths are conservatively flagged by `python -m scripts.SCRIPT_PROJECT.repository check`.
 An L0/L1 edit to a sensitive implementation path still requires human inspection.
 An L2/L3 PR references existing ADR IDs and declares `lead_review: required`.
 Approval is enforced through GitHub reviews and settings, never a PR checkbox.

@@ -1,0 +1,791 @@
+{
+  "base_commit": "738c30e4778242ea183f7de90e1f61504a3d1b05",
+  "files": [
+    {
+      "old": "scripts/ablate_unet_bias_crossfitting.py",
+      "new": "scripts/SCRIPT_PROJECT/ablate_bias_crossfitting.py",
+      "sha256": "ef86739c70f6fe6fd12e86fd4360edc0e5a14a2ebf28eb943f0c46993485a5b1",
+      "computation_sha256": "bee13a7975f848aa36b15e77b5b6a5ebdabce40094ef4b3719800f6921a09c1d",
+      "before_rename": "scripts/SCRIPT_PROJECT/ablate_unet_bias_crossfitting.py"
+    },
+    {
+      "old": "scripts/adapt_unet_event_bias.py",
+      "new": "scripts/SCRIPT_RESEARCH/adapt_event_bias.py",
+      "sha256": "10b812a25b3124aacf65cfac074b55b4d8f2964ae5549d5903e1c5df5cd28dc1",
+      "computation_sha256": "2c3b40c1f58b2b16c71cd9d6e514f3196c9c8595b48b042d6ea41887d4cc5658",
+      "before_rename": "scripts/SCRIPT_RESEARCH/adapt_unet_event_bias.py"
+    },
+    {
+      "old": "scripts/adapt_unet_expected_iou.py",
+      "new": "scripts/SCRIPT_RESEARCH/adapt_expected_iou.py",
+      "sha256": "7f4993496d485304772b6971120ac3b3a604b7ca20d45f8e7e7f98077275f4d7",
+      "computation_sha256": "d54d2198ea7357568d3add1993d64926dc618eed7614c1280b960b862189ef1c",
+      "before_consolidation": "scripts/SCRIPT_RESEARCH/adapt_unet_expected_iou.py",
+      "statements_sha256": {
+        "statement:matplotlib.use('Agg')": "247ba971f943dbdbdb0f1ed88397ef56411bc674425e994255ce634d10531800",
+        "assignment:MARGIN": "1c6f4c70bae0065af44d317bcdcdebebc011d81879a88c226a465bbbc0bc37f3",
+        "assignment:SAR": "f0c6c83809af54afab81a9de55f8620b6e7640496771a3c818c3d971cc2e3190",
+        "assignment:FEATURES": "893ff0e24154a3c972da1476be52a66bc30234cba59954101fb232792d6a3b82",
+        "assignment:SOURCE_CAP": "38c0e2314e83c3c012cc5e9992944a32ae3f3a787f7895c19cbf71064a88c294",
+        "assignment:CHUNK": "fc904577ab43516f5127a313380b646e97b4b9f3861f90c79e8ce6f59f913534",
+        "assignment:ECE_BINS": "4c0db11cce19ef7604cffcb3aebc6fc96cb9ed866d3182ce30d2ad616cc13c83",
+        "definition:sar_features": "d15c2895e60cb1e455b5d4433cb34f953dcf6783654cfad49e8ca9518a1f22e2",
+        "definition:align_sar": "60f160da560904dedebfb883fb16bda653a68f3453fc620b85cc0f2779388d3b",
+        "definition:design": "2e33ffc172ba71d909e3cfea87e2ea6e3dab39f5d658954095fade2eac97880d",
+        "definition:source_samples": "0b99abdb47d4a53be1d6c4ea2f05abca9e41bf088039d36d91eee6d3f7addb57",
+        "definition:fit_calibrator": "191f59fed7a4e29ad9653956346084184e844e1a46d310e5e5edd44414945719",
+        "definition:predict_q": "e8c0d09f09890015b3287bb2f8d85c9fc1e967241a8c1876fcc10d88bb141246",
+        "definition:expected_curve": "67a08d62bb016ae08ba04278c9d8423faec02345469c37e797e5e10f782d7c49",
+        "definition:calibration_sums": "7d44dd27bf1a67affa5e851713fd5cc69238a49e8dd40712c7798eda08d18476",
+        "definition:calibration_metrics": "4eb1f89be8c098b7270da08326143d047deb26d2a110c87055ff70c7c20460b8",
+        "definition:add_oracle_comparison": "37b87e81ef709fee2628d1e101751acec2d6847d219f03808d6355aa3075c253",
+        "definition:plot": "30b393f45bde270718eb803b13234453ab5b368842036da296ae6ebaf0c18144",
+        "definition:main": "c817e33977f74d648b6c2a355024b47578921c0709da1bde897ec43515b79d31"
+      },
+      "before_rename": "scripts/SCRIPT_RESEARCH/adapt_unet_expected_iou.py"
+    },
+    {
+      "old": "scripts/adapt_unet_graph_cut.py",
+      "new": "scripts/SCRIPT_RESEARCH/adapt_graph_cut.py",
+      "sha256": "3cb7636cc808b9f14122005a59fdf1310fa022215ef225b54c04dfb827274d6c",
+      "computation_sha256": "c1a375d19a940289d7af1b6bdedf10d61fea5d63c70e53fe80fef1b110758d6c",
+      "before_rename": "scripts/SCRIPT_RESEARCH/adapt_unet_graph_cut.py"
+    },
+    {
+      "old": "scripts/adapt_unet_iw_iou.py",
+      "new": "scripts/SCRIPT_PROJECT/adapt_iw_iou.py",
+      "sha256": "7630194c661dc7cc0d0d0a07c4ffb14fc26fa18c5bc4e1002150858a45936986",
+      "computation_sha256": "a0ad8cf2a373ece12f5997e55a64307cfeb8645ed771e3aa4595d05e2d2b6e40",
+      "before_rename": "scripts/SCRIPT_PROJECT/adapt_unet_iw_iou.py"
+    },
+    {
+      "old": "scripts/adapt_unet_local_context.py",
+      "new": "scripts/SCRIPT_RESEARCH/adapt_local_context.py",
+      "sha256": "3877667f45eacc6d383551836aa149cc5897703d2db46bde769d322868850a32",
+      "computation_sha256": "bf2439008cabd8c49491dc6287af59f8256e685959c0975602411dbbf3eca84a",
+      "before_rename": "scripts/SCRIPT_RESEARCH/adapt_unet_local_context.py"
+    },
+    {
+      "old": "scripts/adapt_unet_temporal_control.py",
+      "new": "scripts/SCRIPT_RESEARCH/adapt_temporal_control.py",
+      "sha256": "dac6002f51c8432763b5b194955b79d938f6638a1ceaa885223a1894acd9b9f3",
+      "computation_sha256": "968c08c0516dfe01abba34ce743ef8a06a34f41769c2908104bfbfd25ed7e1c7",
+      "before_rename": "scripts/SCRIPT_RESEARCH/adapt_unet_temporal_control.py"
+    },
+    {
+      "old": "scripts/analyze_runs.py",
+      "new": "scripts/SCRIPT_PROJECT/report_runs.py",
+      "sha256": "5ac88f4402c6bbad15aa0d6e55da3c423be88f987b8f0237952ab36a3db06889",
+      "computation_sha256": "7de6259b545a4ec73b485dd57268ad42d4737f53a828406b5d7005cd870dcd84",
+      "before_consolidation": "scripts/SCRIPT_PROJECT/analyze_runs.py",
+      "statements_sha256": {
+        "statement:matplotlib.use('Agg')": "247ba971f943dbdbdb0f1ed88397ef56411bc674425e994255ce634d10531800",
+        "definition:runs_main": "5b663dd6cf358ca74842e8ffaeb1dbcc47ed80bd387e221e39740a2efa1eddec"
+      },
+      "before_rename": "scripts/SCRIPT_PROJECT/report_unet.py"
+    },
+    {
+      "old": "scripts/analyze_unet_model_threshold_robustness.py",
+      "new": "scripts/SCRIPT_PROJECT/analyze_model_threshold_robustness.py",
+      "sha256": "091fd854901d7ba53674255a7fc7125bbc62ac32c403ddde3a96358e14784fcf",
+      "computation_sha256": "19720f073594a2b325e80f5c53f605fc645563d0cf5923eab1e7c886aa4f8725",
+      "before_rename": "scripts/SCRIPT_PROJECT/analyze_unet_model_threshold_robustness.py"
+    },
+    {
+      "old": "scripts/analyze_unet_sar_threshold_robustness.py",
+      "new": "scripts/SCRIPT_PROJECT/analyze_sar_threshold_robustness.py",
+      "sha256": "703ed16c6f65a2b3c6a8a517bebe840cf0821f1bac5d148254aa614894409b28",
+      "computation_sha256": "ff42b37c3db79162b02707215c8336fef9501590d4ad8f4ecc7851c049e75a9d",
+      "before_rename": "scripts/SCRIPT_PROJECT/analyze_unet_sar_threshold_robustness.py"
+    },
+    {
+      "old": "scripts/analyze_unet_threshold_sensitivity.py",
+      "new": "scripts/SCRIPT_PROJECT/analyze_threshold_sensitivity.py",
+      "sha256": "8ce1cfd8b53ecf644149c1721e061a3cccf58f0ee7cf7b3b2b8e3f1570729b0e",
+      "computation_sha256": "552a6afa03fdba8d4a4c8ffa8900fb5907ea478f569d1d481c41117941dfb9b7",
+      "before_rename": "scripts/SCRIPT_PROJECT/analyze_unet_threshold_sensitivity.py"
+    },
+    {
+      "old": "scripts/audit_ccla_scalar_bias.py",
+      "new": "scripts/SCRIPT_PROJECT/audit_ccla_scalar_bias.py",
+      "sha256": "b3e9f3f90971e53aa1725e8dc8db3f9b2cd955b8beecad29ae8a243542ecf77a",
+      "computation_sha256": "36ddb2eecfa82f095ffba210c7f383e241538cba166e33e07de3bcce10537bcb"
+    },
+    {
+      "old": "scripts/audit_unet_bias_failures.py",
+      "new": "scripts/SCRIPT_RESEARCH/audit_bias_failures.py",
+      "sha256": "c9ef74629fe26d060f7216aa8e06984be914f14179e6ffc9fa8572bd70d11ed4",
+      "computation_sha256": "8e521ac7da6bc286a1a4e4dbb8bc020c750aa6d9e1aa503733bf3f04bc79c425",
+      "extracted": [
+        "read_csv"
+      ],
+      "before_rename": "scripts/SCRIPT_RESEARCH/audit_unet_bias_failures.py"
+    },
+    {
+      "old": "scripts/audit_unet_checkpoint_instability.py",
+      "new": "scripts/SCRIPT_PROJECT/audit_checkpoint_instability.py",
+      "sha256": "051b4d201cced9d5c648766d506f61d8d63c2e051f8e79eff680f4eebf2ed493",
+      "computation_sha256": "05e839d2b67316dfba3bed245a03adc572e0274be767a86f00ee9b98523955c4",
+      "extracted": [
+        "read_json",
+        "read_csv",
+        "write_csv"
+      ],
+      "before_rename": "scripts/SCRIPT_PROJECT/audit_unet_checkpoint_instability.py"
+    },
+    {
+      "old": "scripts/audit_unet_historical_test.py",
+      "new": "scripts/SCRIPT_PROJECT/audit_historical_test.py",
+      "sha256": "2c9f161de3f01c17608b028168203e0e6c835bd72917d68c5b3351204d428a23",
+      "computation_sha256": "aa93351581870c9774aef1c109edecdddd1b638b383228e1a180993c19075e07",
+      "before_rename": "scripts/SCRIPT_PROJECT/audit_unet_historical_test.py"
+    },
+    {
+      "old": "scripts/audit_unet_iw_iou.py",
+      "new": "scripts/SCRIPT_PROJECT/audit_iw_iou.py",
+      "sha256": "521d922170f82d479b0081d146f56344b1576506c1a68496345788c4e1ae27fc",
+      "computation_sha256": "ad2899299a1cbe1870aa14c4b66ef12953e88e95d3b25f2d79709983a0019366",
+      "before_rename": "scripts/SCRIPT_PROJECT/audit_unet_iw_iou.py"
+    },
+    {
+      "old": "scripts/bootstrap_unet_events.py",
+      "new": "scripts/SCRIPT_PROJECT/bootstrap_events.py",
+      "sha256": "a078f39a5f97874fd236a7460296649287a5e4170add7e121ef93f19262e672f",
+      "computation_sha256": "1ec73dbada04f8d400fc0e460a4c68c53cd745e19c98c512dbf4080397194e52",
+      "extracted": [
+        "read_csv",
+        "read_json",
+        "write_csv"
+      ],
+      "before_rename": "scripts/SCRIPT_PROJECT/bootstrap_unet_events.py"
+    },
+    {
+      "old": "scripts/ccla_crossfit_analysis.py",
+      "new": "scripts/SCRIPT_RESEARCH/ccla_analysis.py",
+      "sha256": "2556beefcac33424936e7e48547d04366e58c5d900624012d1e6f9c47c646c0b",
+      "computation_sha256": "017a273d62d3468cda28a878963fc596f16cad9c56e857314768b35838b72fc8",
+      "before_consolidation": "scripts/SCRIPT_RESEARCH/ccla_crossfit_analysis.py",
+      "statements_sha256": {
+        "assignment:(NOBIAS, GLOBAL, REF)": "05e1518e429f2bd07d4dcf8bb3af3854e3583d057469061af3bd143cc9f585a6",
+        "assignment:(IW_MARGIN, IW_SAR)": "daa5a7bff47135fc34d4a2474f1e0f79d9723097f8f366564fe000bf885e03fb",
+        "assignment:(MARGIN, SAR)": "f6829c4a62fbbe3ca5fc167a3c35d1ea82139a403e4304ec792f9e9677f33658",
+        "assignment:(EVENT, PATCH)": "8ad89ced5672fe43a5d4966e5a80eedfba822d506af41d5908ef98e5341b5734",
+        "assignment:METHODS": "3ce99a63e8f06ba2c0dd23e41e870e9ec33c3b34e46e5a4aad13665c877a6111",
+        "assignment:IW_METHODS": "5606c91b895de68daba1e40dfa58fad7755e94d40cca14281b2123d9ad215b6b",
+        "assignment:VARIANTS": "5b80a0a028501b12dfeea064069b4f0fc5ecbeed2e872d4c54986767545f6ada",
+        "assignment:FEATURE_META": "ce5b9c8e4ee5e182f787f802bc30f0e2d8fa78426359877fb15fe9a00aa37386",
+        "assignment:GRID": "6f4423af36b63f7ba9ddeedb97202f973afc311a8f3f023a68d23c34a2f732bf",
+        "definition:flat_patches": "75246c380b9eb3c273eb918dbca959bcdd201989bea483d4cdb7b23e484085e9",
+        "definition:arrays": "8bb9accab5e5fdb7af60b5891f53d4e006c4b4ff981cea50e316da9d17ec992a",
+        "definition:fit": "19f43b2eadddc38f02592e880bc979fc4ace565fbec159f1050a072f82c1761f",
+        "definition:apply_predictor": "a72db7ffcec9af74434a3b944dc3723582843be52237e8791523a5df9c1e61e2",
+        "definition:lock_biases": "32b3fbaf0322b4ae59d26ecf0b4086032eba8af32703cd1bf94de37533a37415",
+        "definition:score_event": "025795793b6fcb19054d8949eca7bd549cfb13d9ffa45ef93203ab8917f0e587",
+        "definition:metrics_and_bootstrap": "49b5c7cbb4dd48afd7faadd7e694b91a7d6ebba431490d4df214c5a56956c051",
+        "definition:evaluate": "81847f78721f0765f99c3dc0c84a3791fe197039dddf6a741e62904b7442ef11"
+      }
+    },
+    {
+      "old": "scripts/ccla_crossfit_cache.py",
+      "new": "scripts/shared/prediction_cache.py",
+      "sha256": "d87d61e555ece5aeb4149bc662c24d9bd17f6e0699db9f76bff581d855c1ef6c",
+      "computation_sha256": "0afbd07e74b44bbcbc86b0dec1c51c9d126a9634b989807b7190205de799dc40",
+      "before_consolidation": "scripts/shared/ccla_crossfit_cache.py",
+      "statements_sha256": {
+        "assignment:SPECS": "2ecfdde73acf75c1649877c537ff59bb9415b77128316f6901e898356e52761d",
+        "assignment:PACKED_BYTES": "83a9fceae80e530ebe8fedee2bdb743a6f4fca06588d25d5bb2a07ae9ffe3c35",
+        "definition:PhysicalPatches": "a8001c1ebabd5cbb9823099c39c66984723ea7be3fc1c1f27593a5ce45a3e63a",
+        "definition:collate": "b5d4cd4b5d8543fbaeeb99c06ef33bfcf5c6a4a11795d41c71edaf82ece3e3c3",
+        "definition:flipped_single": "c5dee81db6960459f623b3781a9d8600d40eb38f85078ad72051279d8b615e11",
+        "definition:cache_path": "bc6c9f3c8418caa9e165b1bea92bf54fe5e835ade51e28740f52b3376d5a8502",
+        "definition:append": "a0e61d0ec3721d45e612b8b14061138e973d67295bf82e5975a1c0378bfd8ff3",
+        "definition:export": "3cb0a5f226b2faa5fcf5b687ec52d1fbc6c89b000b87319b53e391866ea9645d",
+        "definition:read_manifest": "4c88bc59b4e03e54963cf7ed00bca52e4fcc93599a33a85dfcccfb5f28f01a0a",
+        "definition:lookup": "2e85f4c775fb8159eb536137b63f8b77cf1dd5fed80dc5cd0e36edbf335b1400",
+        "definition:values": "f81d4ce55d6f78410385a4c8328123231438d7f488f880b6fa3701b1889c56b1"
+      }
+    },
+    {
+      "old": "scripts/ccla_crossfit_protocol.py",
+      "new": "scripts/shared/splits.py",
+      "sha256": "7e911f0f76aa7af3c9be36621b818b47278197dfa754644fbb2df43489f038e8",
+      "computation_sha256": "a2448aa5961b0f409c72b03280622c521b35372e13c994529d9e22cdc7577843",
+      "before_consolidation": "scripts/shared/ccla_crossfit_protocol.py",
+      "statements_sha256": {
+        "assignment:CROSSFIT_SETTINGS": "d52e6222e0721ba5e9bc6635f9a535fd3d7f217936abd1076f2364cd0657cd77",
+        "assignment:FOLDS": "911a62da6a98e7aa40d8e7fcc6c30e33fbd6d748c55defeab566fe4475a9feed",
+        "assignment:GLOBAL_BIAS": "b20125d1e336382cac1067d8c32c2d36dacd1844e7e49d877ff0720bdc2dd435",
+        "assignment:REPO": "e6d18b14cc99ceeb4936863aa98c7e3beb8791fc0b83425aa5cd8714594ee613",
+        "definition:split_rows": "d061e73f68c701898be3464e49c866233ca6c9f04fb99b7394961180e700787c",
+        "definition:select_rows": "04c6abfca02a1f34141fb5684bc504639f68eed1f14f722ed351a1644bc7e8db",
+        "definition:verify_training_fold": "b4b308ef099070d46ddc5c2a6a1050bfa23ccd8f59a15fdf18da623202787558",
+        "definition:verify_plan": "affc4bad89d1240a378e2d858c15883b19ed0baed008d096345b6882d6caa9e5"
+      }
+    },
+    {
+      "old": "scripts/ccla_eoa_cache.py",
+      "new": "scripts/shared/prediction_cache.py",
+      "sha256": "76a34053ab200fef263d7c52ab4ddeb233bda33806ecdb3f1494b667b3a31d20",
+      "computation_sha256": "22faf8973fec13c8296a79eb365e8ec9fd6d44047eb2d566d568f9384ccfe806",
+      "before_consolidation": "scripts/shared/ccla_eoa_cache.py",
+      "statements_sha256": {
+        "assignment:SEEDS": "584692bd8533e3c1c5f97196187044e3b153932e4e886894412828937348f2ef",
+        "definition:ensemble_mean": "b0ecea36ff6d91ed7d450e5f0a679a774683e61ac7050785662fcffb1bb372e7",
+        "definition:loader": "c7e46d113ea45c254055921b230d70face0f45457ef384243192c39f98c3818b",
+        "definition:models": "06e0d98c9a29902b5ceab94d8bf9d69bc7590fddac8df269d7647b477e2d9e44",
+        "definition:write_packet": "d72e9c53ab022fc8dbcb11abe5e7cc39cc04b761d50babb6a84b25426dc4b0ef",
+        "definition:check_mask": "77928987d5d3cf80bde3f6da856ad5e6f4bb5633a5e09fc85978cba5e781949e",
+        "definition:export_ensemble": "28ba28cb881b20770a80f2fc724efc29ae869a06c4df4d9c5cf0189b3d28276b",
+        "definition:export_paired_diagnostic": "795fc017e7d947678fa2328f51f126dcca328d3f4c71cb4de65055f93ab47ca0"
+      }
+    },
+    {
+      "old": "scripts/ccla_eoa_reports.py",
+      "new": "scripts/SCRIPT_RESEARCH/ccla_analysis.py",
+      "sha256": "76d17ecba7f64950e813aeb0d917d6afe918d12d9ae06015cade53b99fe812bc",
+      "computation_sha256": "6d50062895ac44b18ae0a046a84142583ee73527485d9d7da5296013c8f44762",
+      "before_consolidation": "scripts/SCRIPT_RESEARCH/ccla_eoa_reports.py",
+      "statements_sha256": {
+        "assignment:PAIRS": "257db90a7a49110d0a257baf10b95276c7157688ca2a8d28f4bc7d3742e7a733",
+        "definition:outcome_reports": "56fa899867b98a6330fd0c064292ff5381cdedea509c13403da8cf205c722cab",
+        "definition:stat_rows": "6523e30beab9682e6a39f81c8e32ed4b4037a96f82638407afe2f74bd599a950",
+        "definition:sensitivity": "d8ac7655a9b02bbfedbf6978d58370d1a26293bec4b1405cbb1ef8ddb93cbb91",
+        "definition:evaluate_ensemble": "c0fa87268480e1c68df37af8e7fdd323613b3cb9a07d4c3a8e18ad801d0e64a0"
+      }
+    },
+    {
+      "old": "scripts/check_governance.py",
+      "new": "scripts/SCRIPT_PROJECT/repository.py",
+      "sha256": "901f711005ded9f7e5a2d7dc267311f3aad91330cef2957f2a2b2ed9e87b7523",
+      "computation_sha256": "073d08c19b25f1f652a7b4e94ab0dd89c5fd68b847317685b113806575f5ca8c",
+      "before_consolidation": "scripts/SCRIPT_PROJECT/check_governance.py",
+      "statements_sha256": {
+        "assignment:ROOT": "2bef70ceee57a55974079bf60e7106a8f67a3d9c19fb3e191d569ce146bbf9b5",
+        "assignment:SECTIONS": "52b90cb849786b9ce72b2670385f64fda956fddb142a6e0d6c602d12397bace9",
+        "assignment:PROTECTED": "b346763a9e18d4f983b39b7ac128c465c8bb4bddf28f63af7057d605463b60e0",
+        "definition:read_adr": "41206e846f13ca694dc19c4218acc0fb24cab68ba79577aa56daacd3441382b2",
+        "definition:protected": "15788bc9bb38c9a03c35c30bc1e6fe1b9e4de83337535e7c1648a6df23a944dd",
+        "definition:check_pr": "7b8657faaae2c1f23d423210f3d9f7f53329d65f7e8540c496d1606ba3147b36",
+        "definition:changed_files": "751b97111970ba61594fe126b5b5cd768673fcf5bab513f23a181cde011b3071",
+        "definition:check_repository": "ca50e5180077c8476996d824a56df491978b39c4766726bc54559c6234cfc958",
+        "definition:check_main": "4e2f52e4e8e6c5473638d4c351eadf80466db3b50468caf5f1e6e2cefd4f2377"
+      }
+    },
+    {
+      "old": "scripts/diagnose_sar_scattering.py",
+      "new": "scripts/SCRIPT_RESEARCH/diagnose_sar_scattering.py",
+      "sha256": "ff69fb20ae596934fd301decfbac7b50dea7f5c40ba6a7c7e5a07c7a5992e8bd",
+      "computation_sha256": "f066d47feabd297fe993ecef8df2d47ff4c594d8803f00aca0d35fbb6effc2a2"
+    },
+    {
+      "old": "scripts/diagnose_unet_event_gap.py",
+      "new": "scripts/SCRIPT_PROJECT/diagnose_event_gap.py",
+      "sha256": "0b8c0120645853fa041d64c878835410f7f2db02d6f6f1c4ee45e9f3b2a1776f",
+      "computation_sha256": "4132bd05eed9e0c0fa06a89842ae4938b8c29d973f7da2d0be33c2ea68f6a204",
+      "before_rename": "scripts/SCRIPT_PROJECT/diagnose_unet_event_gap.py"
+    },
+    {
+      "old": "scripts/diagnose_unet_patch_gating.py",
+      "new": "scripts/SCRIPT_RESEARCH/diagnose_patch_gating.py",
+      "sha256": "841e5cc2c6f6f77cb959e8572f8ee942966303ce59b0b0a0ca324b76d0addaf9",
+      "computation_sha256": "634332c88de95ee0744f4fb26f4a436d3c11f94f55bd9e3cfde94020656a8f17",
+      "before_rename": "scripts/SCRIPT_RESEARCH/diagnose_unet_patch_gating.py"
+    },
+    {
+      "old": "scripts/diagnose_unet_spatial_oracle.py",
+      "new": "scripts/SCRIPT_RESEARCH/diagnose_spatial_oracle.py",
+      "sha256": "47d765e91d8ac34caad37eb0d5eb22aa8f320700f612c31b110f219a53ba15ff",
+      "computation_sha256": "fa52ed69cb588e572d99975c0b37663605c613dbb272a2bc87b9fe75c2c55e06",
+      "before_rename": "scripts/SCRIPT_RESEARCH/diagnose_unet_spatial_oracle.py"
+    },
+    {
+      "old": "scripts/download_data.py",
+      "new": "scripts/SCRIPT_PROJECT/repository.py",
+      "sha256": "54803e60f98316b6a8beb0d949bd04c8c8d95048ef58424926a0e0549e9ed268",
+      "computation_sha256": "bf060925a348e21cf5771624e668f6965e6fdab80791218d66dba01b77493bb5",
+      "before_consolidation": "scripts/SCRIPT_PROJECT/download_data.py",
+      "statements_sha256": {
+        "definition:download_main": "6465267cd4aa594854ff720077849cee13b58ac51560bd2a66fae2bc2caefbdc"
+      }
+    },
+    {
+      "old": "scripts/evaluate.py",
+      "new": "scripts/SCRIPT_PROJECT/evaluate.py",
+      "sha256": "b4d2787ac087c649250e7cc770d4d7fd47dcd82f928dbbbc272d6f91b1c6b5d5",
+      "computation_sha256": "3cfec05fe8254b10a941f689cdd89027d613f7fd09defa97bbd0f0349af04458",
+      "removed": "Unavailable placeholder: always exited with not implemented; no evaluation computation."
+    },
+    {
+      "old": "scripts/evaluate_unet.py",
+      "new": "scripts/SCRIPT_PROJECT/evaluate_checkpoint.py",
+      "sha256": "8df6dd6ca6baf2385ab5dc52fc0be1f7ee3750b657f3375619cb40e13290c4a0",
+      "computation_sha256": "7f62a84dac4abc3d2b1e2e1c9691c1177b76d4156bee2783318cae42d2546123",
+      "before_rename": "scripts/SCRIPT_PROJECT/evaluate_unet.py"
+    },
+    {
+      "old": "scripts/evaluate_unet_best_methods_test.py",
+      "new": "scripts/SCRIPT_RESEARCH/evaluate_method_benchmark.py",
+      "sha256": "4cf21b3d1b46d226341975c33764a4cf151da557219d90b73a08d662a3405d80",
+      "computation_sha256": "52a8d7f11191dd37c9453e5c7486eb72fbed9bc52768f510cf9d6ff11e206a5f",
+      "before_rename": "scripts/SCRIPT_RESEARCH/evaluate_unet_best_methods_test.py"
+    },
+    {
+      "old": "scripts/evaluate_unet_eoa.py",
+      "new": "scripts/SCRIPT_PROJECT/evaluate_eoa.py",
+      "sha256": "dd534fcc873649e499144c63086429c9141a2646c992f9c2265371f6464579f7",
+      "computation_sha256": "d0bd353624c038d401fffe1af43376a131fe2659626ff960373fb6e5c41c349e",
+      "before_rename": "scripts/SCRIPT_PROJECT/evaluate_unet_eoa.py"
+    },
+    {
+      "old": "scripts/evaluate_unet_eoa_diagnostics.py",
+      "new": "scripts/SCRIPT_PROJECT/analyze_eoa.py",
+      "sha256": "0141e455a7f3d56a781c9174bceabe12dfa87cbd81b4efe6a04a3ed647e97d71",
+      "computation_sha256": "b1fc145b3f8fbb5cdee151383d1be1a4caf24f1af25b723e17ae5881c6844de3",
+      "before_rename": "scripts/SCRIPT_PROJECT/evaluate_unet_eoa_diagnostics.py"
+    },
+    {
+      "old": "scripts/evaluate_unet_eoa_flip_tta.py",
+      "new": "scripts/SCRIPT_PROJECT/evaluate_eoa_flip_tta.py",
+      "sha256": "af1bff2cea70aa7e5fada9e37fc0897fe3d9c27831248a83e8072f439551ef43",
+      "computation_sha256": "fb6137ffad8be6e313e7f7b7c421ef83a81f9af3dcbf8e06e9322e72d490b42f",
+      "before_rename": "scripts/SCRIPT_PROJECT/evaluate_unet_eoa_flip_tta.py"
+    },
+    {
+      "old": "scripts/evaluate_unet_online_ensemble.py",
+      "new": "scripts/SCRIPT_PROJECT/evaluate_erm.py",
+      "sha256": "5f355dd5404e1dd442bb8e11b1f79d700f97509907af8a8e5f997842d1561cd7",
+      "computation_sha256": "d8d2f5cbf063728f8cf82c16592300c49bc74ba7c03fc8af5ff2db8b28882166",
+      "before_consolidation": "scripts/SCRIPT_PROJECT/evaluate_unet_online_ensemble.py",
+      "statements_sha256": {
+        "definition:freeze": "7e45120925f28dbd37fb705cbc0f69bf6ae4ff0f6e08bbbf9c4cc66d2c15b588",
+        "definition:locked_bias": "d25e417a57a4c397939a5334ffdb524bf116c84a1cf3e14172b1c21893b1bd1c",
+        "definition:metric_row": "bf6d7275b3340a61246ea9f8171f0b2728cfc6fbc039a43a2056e6a11763e82f",
+        "definition:verify_original": "f50096b2308799a454bdc09b10ef6341b914448c823675b41d95958c461cb92e",
+        "definition:ensemble_main": "b6cbc500426727b435480e48d953ab908e1e8bcbb1541d4afdb538bd4b0a220c"
+      },
+      "before_rename": "scripts/SCRIPT_PROJECT/evaluate_unet_erm.py"
+    },
+    {
+      "old": "scripts/evaluate_unet_oof_source_reference.py",
+      "new": "scripts/SCRIPT_PROJECT/evaluate_oof_source_reference.py",
+      "sha256": "46685c0337197119ff4dd6dbe6ff7deb601f861de6eb2202caf6f50354280765",
+      "computation_sha256": "651e10c7ec98c9715d2a63fd85df491d36567be3cd6afb120c00d2de6635a5eb",
+      "before_rename": "scripts/SCRIPT_PROJECT/evaluate_unet_oof_source_reference.py"
+    },
+    {
+      "old": "scripts/evaluate_unet_vanilla.py",
+      "new": "scripts/SCRIPT_PROJECT/evaluate_erm.py",
+      "sha256": "65db21247ed366a14e932f31c53d799f9fc4f3d8cedc6892d0fdb7ec2d9efd24",
+      "computation_sha256": "8926e3e9f47742c05572251a0327849cc8becf314d45a03ad0075d48d1860cc5",
+      "extracted": [
+        "write_csv"
+      ],
+      "before_consolidation": "scripts/SCRIPT_PROJECT/evaluate_unet_vanilla.py",
+      "statements_sha256": {
+        "assignment:METRICS": "8af48f55eb0d61bba7d78efb4cd05395839688ea931c96844eef07772aba1e44",
+        "definition:audit_members": "f30e0717517c42afa06b73dd119402be254d28921fbf7191d5a30401967c7d45",
+        "definition:validation_summary": "711fff43e7932f7310097345d55f348855c35b3fb11ae14ed6f9537fdd52f23e",
+        "definition:score_group": "d080fce9c8264c9b9117ef8ba609ed3f09039362127aa3c4a467902fddec21db",
+        "definition:evaluate": "c4827f1a0733792b8eac3826544b166f98bd19509e076a276aed7e2e903ee62b",
+        "definition:verify_metrics": "c5125e487aacec2b2cde61f7b704cad9f26c508f6af7e47ea1716eb8aa1cdab6",
+        "definition:evaluate_members": "acf39cfbc3d211ae681e2bb6bf46b2e8934befc860c147f169753a9512ea8808",
+        "definition:individual_main": "c3f8bcb05d0b560b0f265fb21be76f3928a26f865a9ac02f8eae29a82b9e5497"
+      },
+      "before_rename": "scripts/SCRIPT_PROJECT/evaluate_unet_erm.py"
+    },
+    {
+      "old": "scripts/generate_report.py",
+      "new": "scripts/SCRIPT_PROJECT/repository.py",
+      "sha256": "735c6403cfe254acfcbaf889466cda14216fe5985314cc36586ce33bca344ea1",
+      "computation_sha256": "c54dba5928401054fdb20e4508da14fb12a2fcac7b91cc44bea3214d7fe86b1d",
+      "before_consolidation": "scripts/SCRIPT_PROJECT/generate_report.py",
+      "statements_sha256": {
+        "assignment:ROOT": "2bef70ceee57a55974079bf60e7106a8f67a3d9c19fb3e191d569ce146bbf9b5",
+        "assignment:STATUSES": "144284409544067dabaec4b0ed51d60061cc67fa7bba12be833cd5b56e49a9a9",
+        "definition:cell": "1038ab2eae6fe5003b2283125afe7e210f81194e031696133fe17489a277aa8d",
+        "definition:github_activity": "da95680e0dd9fbb09ad1b480111e62737743e0eb455d8556532a319d485f2aac",
+        "definition:generate": "93ba524f7ecffee861c36d93120e68e53aabddc6abc21297949f4f5da3e8b7a6",
+        "definition:report_main": "de656d2da7beb8d18f90b9b47125735e65d0a70eeb5874d1c766724fbb2c5cf2"
+      }
+    },
+    {
+      "old": "scripts/inspect_data.py",
+      "new": "scripts/SCRIPT_PROJECT/repository.py",
+      "sha256": "645b5ce0891c8f3c1812167242c3dc9a05d450ebfe5371a41c8cb28e7c42f309",
+      "computation_sha256": "687b94e16256bb8f2c27ed11a6bf74838c567264b11c90339777696ac2009bfb",
+      "before_consolidation": "scripts/SCRIPT_PROJECT/inspect_data.py",
+      "statements_sha256": {
+        "definition:inspect_main": "c1ee75e88ee1122fdb1712f2fd84ed7dbd35bce46f876c218f880bb3fd367ea9"
+      }
+    },
+    {
+      "old": "scripts/kuro_augmentation.py",
+      "new": "scripts/SCRIPT_RESEARCH/augmentation_classmix.py",
+      "sha256": "8392ace28292141e3604807c22d402f6cef5c9dc57bfaf60fb508afa5d120e41",
+      "computation_sha256": "5fcd62c568262987ca0dc838de3db54bafc319c2913b538de21228b97c6d3d14",
+      "before_rename": "scripts/SCRIPT_RESEARCH/kuro_augmentation.py"
+    },
+    {
+      "old": "scripts/kuro_dataset.py",
+      "new": "scripts/shared/dataset_kuro.py",
+      "sha256": "c5e46b21e875d8ce3f2d70adef5870377ec73a6530ba3e7d2ebde70199033344",
+      "computation_sha256": "ef5b126a76fa8a7ee4ecdaf92842c36aa723e580a352b3107c38ca0723ebd6b3",
+      "before_rename": "scripts/shared/kuro_dataset.py"
+    },
+    {
+      "old": "scripts/loeo_splits.py",
+      "new": "scripts/shared/splits.py",
+      "sha256": "27d3f854ca9d81ffc2a18fddda480aaa77c401b11cc65d805f2e486b96afbeeb",
+      "computation_sha256": "b34fdfd42e7e6c57ed2a31fbb5c40ff73e119e1333c2554a28f7d76b2f609fe2",
+      "before_consolidation": "scripts/shared/loeo_splits.py",
+      "statements_sha256": {
+        "assignment:SETTINGS": "6c505ffacc4af5ad0ee37f9a7958cfc7ec0780aab513c80edf19ea1989bc3245",
+        "assignment:SEEDS": "584692bd8533e3c1c5f97196187044e3b153932e4e886894412828937348f2ef",
+        "assignment:DRAWS": "b391e634eb935697f313f7c7400e818a9a45c331e1c28c20004714cab3b46b38",
+        "definition:development": "d1b265cad8e452e1bd7efbe7ef82548f9324245396030c47acf79f569e818e4c",
+        "definition:footprint_neighbors": "5de8a8f29e468491d3ed75d8d8aa8c5fa4efa15a5e86397ffaa16fddab79118c",
+        "definition:replacement_key": "8cf7a9f3d04528fe507d13eb0164493b9219cb61a4f0b4fee0e30fc09c7ac817",
+        "definition:make_fold": "757caa77cbc9ee545cd6dc69ccf5f0816961a3931a508d41b1ad63f63b3f3b6c",
+        "definition:verified_fold": "7b3628e2d35e9913d9089e3537960c50243e60ae2e2af5049c527e8e51882405"
+      }
+    },
+    {
+      "old": "scripts/report_unet_ablation.py",
+      "new": "scripts/SCRIPT_PROJECT/report_runs.py",
+      "sha256": "84f6eef312238df0d4e450d2b86c55c6b9d48c3a47177a8c3512978a03802f35",
+      "computation_sha256": "5a81dfc5577a6b1359dd97e31a89c6943555db780fff3efbe3d3fb48401d6dac",
+      "extracted": [
+        "read_csv"
+      ],
+      "before_consolidation": "scripts/SCRIPT_PROJECT/report_unet_ablation.py",
+      "statements_sha256": {
+        "assignment:AP": "29b8220b90a69ef7e6321bfc5fad0eb3c917a8c4c8bcff7db8d1f69f048fd640",
+        "assignment:STD": "85ca9b796cf52c77a9eb94efe74b08412a92978e57b40c89c91df35d755144dc",
+        "assignment:CORE": "dec29ab7b4ddb2d6000180a1b1eff6d47d36d4dccf6716d05d66a836ecb729be",
+        "assignment:NAMES": "0cdd05bd05ca23b263f5cbc7d40daffc81e22df53090fec36c069e24c822366f",
+        "definition:one": "ae030fd6ae0511649de9cfdb60429ae7a795934889da1d25499d376fd2af60e9",
+        "definition:numbers": "43774281f2f49ef8b138da959650af57a2da65c6ca5896db9f0c62fbd2c588de",
+        "definition:assert_match": "1f41d7bc6bb0c258916046bff8c66565e617be3f127fc74c7bb2ef2ba15ff63b",
+        "definition:confusion_std": "c38eff7f5e08b5340aa9f6c6a6551086b4cc8375d8bff95c3c6e958736fd3bb4",
+        "definition:saved_rows": "d8946f089695dd62fa8b0c968c92462b05801f4f3391299e6b66fb697c05add9",
+        "definition:record": "aa7a75ebc505e974e8add2f1046f10e9ceb6bf295c4ec7d14a4c36b958215a7b",
+        "definition:saved_metrics": "d33c81e270d44976e125bfff26b33dedf26528212aff9a52c5792e63908d5a64",
+        "definition:fill_validation": "d3ef1208e41ff9309349dd94c98d966fc7386d67982c70ea270212e29b590a55",
+        "definition:summarize": "735a5a24e437d4b9276fcf30cc5d4887d3a7be8a0de169e1bdcc1847d211f44b",
+        "definition:ablation_main": "239851eb766da9d75f728ca77955955a583a1957c40c752e5480c6f0c1793df0"
+      },
+      "before_rename": "scripts/SCRIPT_PROJECT/report_unet.py"
+    },
+    {
+      "old": "scripts/run_ccla_crossfit.py",
+      "new": "scripts/SCRIPT_PROJECT/run_crossfit_ccla.py",
+      "sha256": "0983ee92af88c26a1a7708338cda195719f4aa871f25084a62d0145a099e4608",
+      "computation_sha256": "d0e34dd64e3d24296f19836122330eda7675f16ea9923323583e7f02568a82d0",
+      "before_rename": "scripts/SCRIPT_PROJECT/run_ccla_crossfit.py"
+    },
+    {
+      "old": "scripts/run_ccla_crossfit_eoa.py",
+      "new": "scripts/SCRIPT_PROJECT/run_crossfit_ccla_eoa.py",
+      "sha256": "3ab3e9acb09d3243839febfc12e406424e0395b5d2290d3f7753e6e5b12965e1",
+      "computation_sha256": "11b5ca153e5219a768670f1a5c8020a8a0b8bc002f48c996accbc4f8e18e6797",
+      "before_rename": "scripts/SCRIPT_PROJECT/run_ccla_crossfit_eoa.py"
+    },
+    {
+      "old": "scripts/run_unet_loeo.py",
+      "new": "scripts/SCRIPT_RESEARCH/run_loeo.py",
+      "sha256": "29551ee2f4acd242d44010686e54aa746a9ce979de5120fc38f1ec7e2f89b7cc",
+      "computation_sha256": "406f4e4d03dde1bacfea6392deafb9525d16b8df719b4f36dfe37a5574b00de8",
+      "before_rename": "scripts/SCRIPT_RESEARCH/run_unet_loeo.py"
+    },
+    {
+      "old": "scripts/train.py",
+      "new": "scripts/SCRIPT_PROJECT/repository.py",
+      "sha256": "a2d429d9def4eb40e47ebf9e2432718e21ba3ac492b6b6557e757c332133346c",
+      "computation_sha256": "f208c2f478ed0249c0a7fdfa6f1c9e75a5980c1f203040732488e16a37b639e3",
+      "before_consolidation": "scripts/SCRIPT_PROJECT/train.py",
+      "statements_sha256": {
+        "definition:preflight_main": "6fc07e992c212ba782ed348b2f6c90f4ddcadc5bbc6a696ecc960ac2bcfe1f04"
+      }
+    },
+    {
+      "old": "scripts/train_unet.py",
+      "new": "scripts/SCRIPT_PROJECT/train_model.py",
+      "sha256": "fe976276b23ac8bc33cc4f5c23ce037e76be884a7031e2c4e67c55012251b244",
+      "computation_sha256": "ea1f8581161273544bf6023f33aea500cbc61045256a0c6e2788f09125588484",
+      "before_rename": "scripts/SCRIPT_PROJECT/train_unet.py"
+    },
+    {
+      "old": "scripts/unet_bias_objectives.py",
+      "new": "scripts/SCRIPT_RESEARCH/bias_objectives.py",
+      "sha256": "958d1408258b4c160531061cde1643f1679a7bdac5100e223ba78981c39028ed",
+      "computation_sha256": "30e7c8c7f1d36064fa3115075af455c7b6cba4735854555e7dc9afa91145d4c2",
+      "before_consolidation": "scripts/SCRIPT_RESEARCH/unet_bias_objectives.py",
+      "statements_sha256": {
+        "assignment:SEED": "c0c4a82d878dd76b1a84c9dc23a5702fdfaa7a6854a6ed9b435f5c39cfe051c4",
+        "assignment:SAMPLE_CAP": "8384c685d1ce7ca0871b7d95a25d373ab44fa98d9759f0a5c2a2c4675d04aca7",
+        "assignment:GRID": "92cf47d354f213678248878e194bfd41d30d205eefc490f9212cf85ccfc28d5c",
+        "assignment:RULES": "2877ab92433634defad1d5b0a26c773453a249b531c8d7c5532d4008a9e7e53b",
+        "definition:pixel_indices": "95be05c33a9e613cd0240b1c4c4c95c5db94a3f661f776e5e2366d2d577a4bad",
+        "definition:flood_terms": "1eba7dae0dc2bd726a07ad84d6b6bd40785f080282497e488e4031dd7f420bb8",
+        "definition:shannon": "3d3e026f6e8f96af111c730c167126eaa236041aa4a441919020a3e9648765c8",
+        "definition:entropy_curve": "f91623eb9e4142b42bee11d5ad30e45d04fabcaa8eb3df09cd879fc400936220",
+        "definition:consistency_curve": "db7f9bf7a9538a709fb01fed26f9125281ff270143f4af5096e985ca315db228",
+        "definition:choose_bias": "5f21d2e720dba9681c843d69f8650969453aeccd5f58161aaffeb3327e302223",
+        "definition:aligned_view_logits": "7402ecc61cf2d3bacccc21e0a05a07f645471a8b63b93785727b13441c9ff3e6",
+        "definition:cache_views": "3ee9ca955fc3c3313c6379dbc49ad84e0adeedc18bc0f4103f74c0d94482891e",
+        "definition:load_views": "097d8717eeba35596053a9c886130c5698fab90f9a9ffe0db656c42b93787d76",
+        "definition:plot_curves": "54bd0fdbd2f7092d5026afa477df405cdbc7892be6f28714edc3552d6d530258"
+      }
+    },
+    {
+      "old": "scripts/unet_conservative_expected_iou.py",
+      "new": "scripts/SCRIPT_RESEARCH/adapt_expected_iou.py",
+      "sha256": "bac644c4144d2432ee06c2e98acff4d765c601b952f2d53a43638830905a9721",
+      "computation_sha256": "4457c42ccd703fa3d6ec91941c70ac4c75a9cc464c182dc891ddd085992b8f10",
+      "before_consolidation": "scripts/SCRIPT_RESEARCH/unet_conservative_expected_iou.py",
+      "statements_sha256": {
+        "assignment:BALANCED": "b07ae8238dc701a3eb9ea0a2f9469a5eae66416a4ed56e25a578df08badf6b4d",
+        "assignment:ROBUST": "c22aa616c0930e9a46e87088c01a54fe019c5c9e550f160273b4cb6e5389a6fa",
+        "assignment:REF": "8e11886d9d72efd5288790790e906a9b2c875078f9cbf7fea043b1921899ef67",
+        "assignment:ORACLE": "4b0913acb9f10ad5d5e68015a3be1cbfb3c05a6412033196e681c97be7f88130",
+        "assignment:METHODS": "f5d05e6ae234ea87a81771c5d0c0a5020e20043bf9891ea3b8395f802e292b80",
+        "assignment:GAIN_TOL": "ffdb4df7b190bd1bad1fb5a857da799f9acf9db6c63dc5ff88ada32cf3da4907",
+        "definition:get_sar": "0cff01e81de8d6fb02314c6417ab8ff135c1c089165cff98730f25591c17abfd",
+        "definition:best_index": "5a9393087afb17c9a5237befd6628f6b1a1f666699149eb78a43f853c1f4f6ba",
+        "definition:reference_from_sources": "362ef147d6f7e2550190ff0e98c3d21565686bd1551adbc93c685524a5081ca4",
+        "definition:fit_balanced": "f083f0038dc4a160aba0053ebe68b320c1f5c396e2296972cc3e8e43e13c3866",
+        "definition:multi_curves": "c0b5e1a6775662c6258c1c13209bac2be0f08c758421b05c0efe525a63aa1809",
+        "definition:choose_conservative": "64fe58a0f466883489bd05662fc4815cfb0180d2504857cb516b263a7cdac9f0",
+        "definition:lock_target": "a12101f6e740b87c54ff6ca5d84b4a5f142db197870e7a4bf78635cf8c8be2c2",
+        "definition:verify_original": "6557e1a3e01a7e3ffc1275663ee92e64f54361d71033b8b7ecf0814a5485b5ce",
+        "definition:summarize": "85d9ab30368d845df78048c992740964780c1209e803df9044fadb41b0fd077e",
+        "definition:run": "2f645887158ead542fa16226f04b52acf191be724cda2868b59977657df10c0f"
+      },
+      "before_rename": "scripts/SCRIPT_RESEARCH/adapt_unet_expected_iou.py"
+    },
+    {
+      "old": "scripts/unet_otsu_delta.py",
+      "new": "scripts/SCRIPT_RESEARCH/bias_objectives.py",
+      "sha256": "9c9fd0a37f7d03b59c72669e44aecfbc45d791e340b455dd2fb87403e5927b72",
+      "computation_sha256": "f9f41d5d8260861d477b281b38aaf1e409a01044bfb9baa84f6314f9abee5cd7",
+      "before_consolidation": "scripts/SCRIPT_RESEARCH/unet_otsu_delta.py",
+      "statements_sha256": {
+        "assignment:BIN_DB": "feb6c6d396f45409058b339a7b1fbf0dcc722e18340b341289d6ec2bca187d6b",
+        "assignment:EDGES": "2dfbb4723c1b46794c106954aaf9019abd4c5ade9d9ce346e00ab6a95e8cfb9a",
+        "assignment:OTSU_RULES": "39ea41f3b376e131a283b700f7c7e620b06813e797af31d8d0d1d4467e4e5d4e",
+        "definition:predicted_stable_water": "bb0416d5ac231c2ca44355da5a3cdf535d15a304feb36b66f02f307479373915",
+        "definition:delta_histograms": "291205e080902bf3b260ade85bcd856dd8d43ea83c709d694f5d60aa51d66d7f",
+        "definition:otsu": "03c78e85002973ac31ab0e97237aaf167d09a21302de959719beef6cc36f6a3e",
+        "definition:histogram_rows": "31555d06223dc727afb350de0e9bdc1bb146a4c5f1ad1f5935cd49f200930375",
+        "definition:plot_histograms": "e0c42d91d76beefda85f3a0bcb3a2dc6e855195d2c11ea2260cd49a298923b0a"
+      }
+    },
+    {
+      "old": "scripts/unet_sma.py",
+      "new": "scripts/shared/model_sma.py",
+      "sha256": "24c0bc8e6ad689d4a54fd03ea8e3c82dc5663cb58aee2829f27f1e8fd9318eb3",
+      "computation_sha256": "d5b9eefb31f0148e4224a7fc39ef39450e3997f8a72e7b53a6cc35d859ca903a",
+      "before_rename": "scripts/shared/unet_sma.py"
+    }
+  ],
+  "shared_io_sha256": {
+    "read_json": "939816c97d26d5106078d950b075899343cbbe16e451380f5932363b783967ca",
+    "read_csv": "bb592e2126603dabb389dc763bd8189f4818421ae90e4ce3e910562f5a03eae1",
+    "write_csv": "0142d0eb3c3a02e40e544c8c2131d3a6e698233a990a098b828351cceb83fdcd"
+  },
+  "preserved_lf_sha256": {
+    "configs/data/geoid.yaml": "af92293abfc713d26dc5744e39ebea5fe7b699549bf276399c48baf54ac353d4",
+    "configs/environments/colab.yaml": "117783ce4a8493731c0e6c6c790c674ba8c6d127d24bd64fbb3cd6b6ec952f38",
+    "configs/environments/local.yaml": "64da5342e27654c150e2c08d6252fbae690ca96b1aed04c9089b3f6d307f8fc6",
+    "configs/experiments/baseline.yaml": "8a7f371be56577bb9f2ae102ec1f909dab2a64882b2e80e72008157728214760",
+    "configs/experiments/class_coral.yaml": "dcdcbbca213a16c590c98c75320cc72f06d189c17f0c247af5079f362194fbab",
+    "configs/experiments/classmix.yaml": "267a602c9ef71a03c0e52471441b69350bd07a231279b7f35705599887e5573d",
+    "configs/experiments/coral.yaml": "4e88def3b720eca5a6a0b6218e98ff5770fc020b8e2ee4610260d337d4f486de",
+    "configs/experiments/mixstyle.yaml": "5e2780050e01866a3f1d3c24e6595f415ab94c184aa16866985d344e3f89f895",
+    "configs/experiments/unet_a3_eoa.json": "5df783849c498279b2f95fbfe6cd47cdde63ba66ebf1cf438d9f33d515610d36",
+    "configs/experiments/unet_a3_eoa_calibrated.json": "8af1e085d5e4226525edd7a374262fea4581252c0251e3c16051172f9a44b0c4",
+    "configs/experiments/unet_a3_eoa_flip_tta.json": "f6f96c17adb96819b0a22bcec31d3cc9df1a6273239df786b828c687822f8690",
+    "configs/models/resnet_unet.yaml": "1783f58a08891f2fbab3fbbb3f05476cb70f5d60cadde381181fa2c9ef10c5bc",
+    "configs/models/terramind.yaml": "354f1b9a17a1f91f392dc6d9b28ea6d28dc1792c24abd7862e77469203a996b5",
+    "reports/HANDOFF.md": "94ab3ff1f361c1e41d404292873a6ac9fcbb89cdb90515222689a54a88c29326",
+    "reports/STATUS.md": "183783d96454f07712cd02020d1bef28ce71faab339ca73168523044783d475a",
+    "reports/progress.yaml": "23dfc16f9301a3049c8fc5e7721bd3ec585f8fd3719d00433ff7a957a7e07b80"
+  },
+  "consolidation": {
+    "modules": {
+      "scripts.SCRIPT_PROJECT.check_governance": "scripts.SCRIPT_PROJECT.repository",
+      "scripts.SCRIPT_PROJECT.generate_report": "scripts.SCRIPT_PROJECT.repository",
+      "scripts.SCRIPT_PROJECT.train": "scripts.SCRIPT_PROJECT.repository",
+      "scripts.SCRIPT_PROJECT.download_data": "scripts.SCRIPT_PROJECT.repository",
+      "scripts.SCRIPT_PROJECT.inspect_data": "scripts.SCRIPT_PROJECT.repository",
+      "scripts.SCRIPT_PROJECT.report_unet_ablation": "scripts.SCRIPT_PROJECT.report_unet",
+      "scripts.SCRIPT_PROJECT.analyze_runs": "scripts.SCRIPT_PROJECT.report_unet",
+      "scripts.SCRIPT_PROJECT.evaluate_unet_vanilla": "scripts.SCRIPT_PROJECT.evaluate_unet_erm",
+      "scripts.SCRIPT_PROJECT.evaluate_unet_online_ensemble": "scripts.SCRIPT_PROJECT.evaluate_unet_erm",
+      "scripts.shared.paths": "scripts.shared.utils",
+      "scripts.shared.io": "scripts.shared.utils",
+      "scripts.shared.loeo_splits": "scripts.shared.splits",
+      "scripts.shared.ccla_crossfit_protocol": "scripts.shared.splits",
+      "scripts.shared.ccla_crossfit_cache": "scripts.shared.prediction_cache",
+      "scripts.shared.ccla_eoa_cache": "scripts.shared.prediction_cache",
+      "scripts.SCRIPT_RESEARCH.unet_otsu_delta": "scripts.SCRIPT_RESEARCH.bias_objectives",
+      "scripts.SCRIPT_RESEARCH.unet_bias_objectives": "scripts.SCRIPT_RESEARCH.bias_objectives",
+      "scripts.SCRIPT_RESEARCH.adapt_unet_expected_iou": "scripts.SCRIPT_RESEARCH.adapt_unet_expected_iou",
+      "scripts.SCRIPT_RESEARCH.unet_conservative_expected_iou": "scripts.SCRIPT_RESEARCH.adapt_unet_expected_iou",
+      "scripts.SCRIPT_RESEARCH.ccla_crossfit_analysis": "scripts.SCRIPT_RESEARCH.ccla_analysis",
+      "scripts.SCRIPT_RESEARCH.ccla_eoa_reports": "scripts.SCRIPT_RESEARCH.ccla_analysis"
+    },
+    "renames": {
+      "check_governance": {
+        "main": "check_main"
+      },
+      "generate_report": {
+        "main": "report_main"
+      },
+      "train": {
+        "main": "preflight_main"
+      },
+      "download_data": {
+        "main": "download_main"
+      },
+      "inspect_data": {
+        "main": "inspect_main"
+      },
+      "report_unet_ablation": {
+        "main": "ablation_main"
+      },
+      "analyze_runs": {
+        "main": "runs_main"
+      },
+      "evaluate_unet_vanilla": {
+        "main": "individual_main"
+      },
+      "evaluate_unet_online_ensemble": {
+        "main": "ensemble_main",
+        "METRICS": "ONLINE_METRICS"
+      },
+      "ccla_crossfit_protocol": {
+        "SETTINGS": "CROSSFIT_SETTINGS",
+        "LOEO_SETTINGS": "SETTINGS"
+      },
+      "unet_otsu_delta": {
+        "RULES": "OTSU_RULES"
+      }
+    },
+    "commands": {
+      "check_governance": "check",
+      "generate_report": "report",
+      "train": "preflight",
+      "download_data": "download",
+      "inspect_data": "inspect",
+      "report_unet_ablation": "ablation",
+      "analyze_runs": "runs",
+      "evaluate_unet_vanilla": "individual",
+      "evaluate_unet_online_ensemble": "ensemble"
+    },
+    "removed": [
+      "scripts/SCRIPT_PROJECT/check_governance.py",
+      "scripts/SCRIPT_PROJECT/generate_report.py",
+      "scripts/SCRIPT_PROJECT/train.py",
+      "scripts/SCRIPT_PROJECT/download_data.py",
+      "scripts/SCRIPT_PROJECT/inspect_data.py",
+      "scripts/SCRIPT_PROJECT/report_unet_ablation.py",
+      "scripts/SCRIPT_PROJECT/analyze_runs.py",
+      "scripts/SCRIPT_PROJECT/evaluate_unet_vanilla.py",
+      "scripts/SCRIPT_PROJECT/evaluate_unet_online_ensemble.py",
+      "scripts/shared/paths.py",
+      "scripts/shared/io.py",
+      "scripts/shared/loeo_splits.py",
+      "scripts/shared/ccla_crossfit_protocol.py",
+      "scripts/shared/ccla_crossfit_cache.py",
+      "scripts/shared/ccla_eoa_cache.py",
+      "scripts/SCRIPT_RESEARCH/unet_otsu_delta.py",
+      "scripts/SCRIPT_RESEARCH/unet_bias_objectives.py",
+      "scripts/SCRIPT_RESEARCH/unet_conservative_expected_iou.py",
+      "scripts/SCRIPT_RESEARCH/ccla_crossfit_analysis.py",
+      "scripts/SCRIPT_RESEARCH/ccla_eoa_reports.py",
+      "scripts/SCRIPT_PROJECT/evaluate.py"
+    ],
+    "deleted_stub": "scripts/SCRIPT_PROJECT/evaluate.py"
+  },
+  "renaming": {
+    "date": "2026-11-30",
+    "paths": {
+      "scripts/SCRIPT_PROJECT/ablate_unet_bias_crossfitting.py": "scripts/SCRIPT_PROJECT/ablate_bias_crossfitting.py",
+      "scripts/SCRIPT_PROJECT/adapt_unet_iw_iou.py": "scripts/SCRIPT_PROJECT/adapt_iw_iou.py",
+      "scripts/SCRIPT_PROJECT/analyze_unet_model_threshold_robustness.py": "scripts/SCRIPT_PROJECT/analyze_model_threshold_robustness.py",
+      "scripts/SCRIPT_PROJECT/analyze_unet_sar_threshold_robustness.py": "scripts/SCRIPT_PROJECT/analyze_sar_threshold_robustness.py",
+      "scripts/SCRIPT_PROJECT/analyze_unet_threshold_sensitivity.py": "scripts/SCRIPT_PROJECT/analyze_threshold_sensitivity.py",
+      "scripts/SCRIPT_PROJECT/audit_unet_checkpoint_instability.py": "scripts/SCRIPT_PROJECT/audit_checkpoint_instability.py",
+      "scripts/SCRIPT_PROJECT/audit_unet_historical_test.py": "scripts/SCRIPT_PROJECT/audit_historical_test.py",
+      "scripts/SCRIPT_PROJECT/audit_unet_iw_iou.py": "scripts/SCRIPT_PROJECT/audit_iw_iou.py",
+      "scripts/SCRIPT_PROJECT/bootstrap_unet_events.py": "scripts/SCRIPT_PROJECT/bootstrap_events.py",
+      "scripts/SCRIPT_PROJECT/diagnose_unet_event_gap.py": "scripts/SCRIPT_PROJECT/diagnose_event_gap.py",
+      "scripts/SCRIPT_PROJECT/evaluate_unet.py": "scripts/SCRIPT_PROJECT/evaluate_checkpoint.py",
+      "scripts/SCRIPT_PROJECT/evaluate_unet_eoa.py": "scripts/SCRIPT_PROJECT/evaluate_eoa.py",
+      "scripts/SCRIPT_PROJECT/evaluate_unet_eoa_diagnostics.py": "scripts/SCRIPT_PROJECT/analyze_eoa.py",
+      "scripts/SCRIPT_PROJECT/evaluate_unet_eoa_flip_tta.py": "scripts/SCRIPT_PROJECT/evaluate_eoa_flip_tta.py",
+      "scripts/SCRIPT_PROJECT/evaluate_unet_erm.py": "scripts/SCRIPT_PROJECT/evaluate_erm.py",
+      "scripts/SCRIPT_PROJECT/evaluate_unet_oof_source_reference.py": "scripts/SCRIPT_PROJECT/evaluate_oof_source_reference.py",
+      "scripts/SCRIPT_PROJECT/report_unet.py": "scripts/SCRIPT_PROJECT/report_runs.py",
+      "scripts/SCRIPT_PROJECT/run_ccla_crossfit.py": "scripts/SCRIPT_PROJECT/run_crossfit_ccla.py",
+      "scripts/SCRIPT_PROJECT/run_ccla_crossfit_eoa.py": "scripts/SCRIPT_PROJECT/run_crossfit_ccla_eoa.py",
+      "scripts/SCRIPT_PROJECT/train_unet.py": "scripts/SCRIPT_PROJECT/train_model.py",
+      "scripts/SCRIPT_RESEARCH/adapt_unet_event_bias.py": "scripts/SCRIPT_RESEARCH/adapt_event_bias.py",
+      "scripts/SCRIPT_RESEARCH/adapt_unet_expected_iou.py": "scripts/SCRIPT_RESEARCH/adapt_expected_iou.py",
+      "scripts/SCRIPT_RESEARCH/adapt_unet_graph_cut.py": "scripts/SCRIPT_RESEARCH/adapt_graph_cut.py",
+      "scripts/SCRIPT_RESEARCH/adapt_unet_local_context.py": "scripts/SCRIPT_RESEARCH/adapt_local_context.py",
+      "scripts/SCRIPT_RESEARCH/adapt_unet_temporal_control.py": "scripts/SCRIPT_RESEARCH/adapt_temporal_control.py",
+      "scripts/SCRIPT_RESEARCH/audit_unet_bias_failures.py": "scripts/SCRIPT_RESEARCH/audit_bias_failures.py",
+      "scripts/SCRIPT_RESEARCH/diagnose_unet_patch_gating.py": "scripts/SCRIPT_RESEARCH/diagnose_patch_gating.py",
+      "scripts/SCRIPT_RESEARCH/diagnose_unet_spatial_oracle.py": "scripts/SCRIPT_RESEARCH/diagnose_spatial_oracle.py",
+      "scripts/SCRIPT_RESEARCH/evaluate_unet_best_methods_test.py": "scripts/SCRIPT_RESEARCH/evaluate_method_benchmark.py",
+      "scripts/SCRIPT_RESEARCH/kuro_augmentation.py": "scripts/SCRIPT_RESEARCH/augmentation_classmix.py",
+      "scripts/SCRIPT_RESEARCH/run_unet_loeo.py": "scripts/SCRIPT_RESEARCH/run_loeo.py",
+      "scripts/shared/kuro_dataset.py": "scripts/shared/dataset_kuro.py",
+      "scripts/shared/unet_sma.py": "scripts/shared/model_sma.py"
+    },
+    "modules": {
+      "scripts.SCRIPT_PROJECT.ablate_unet_bias_crossfitting": "scripts.SCRIPT_PROJECT.ablate_bias_crossfitting",
+      "scripts.SCRIPT_PROJECT.adapt_unet_iw_iou": "scripts.SCRIPT_PROJECT.adapt_iw_iou",
+      "scripts.SCRIPT_PROJECT.analyze_unet_model_threshold_robustness": "scripts.SCRIPT_PROJECT.analyze_model_threshold_robustness",
+      "scripts.SCRIPT_PROJECT.analyze_unet_sar_threshold_robustness": "scripts.SCRIPT_PROJECT.analyze_sar_threshold_robustness",
+      "scripts.SCRIPT_PROJECT.analyze_unet_threshold_sensitivity": "scripts.SCRIPT_PROJECT.analyze_threshold_sensitivity",
+      "scripts.SCRIPT_PROJECT.audit_unet_checkpoint_instability": "scripts.SCRIPT_PROJECT.audit_checkpoint_instability",
+      "scripts.SCRIPT_PROJECT.audit_unet_historical_test": "scripts.SCRIPT_PROJECT.audit_historical_test",
+      "scripts.SCRIPT_PROJECT.audit_unet_iw_iou": "scripts.SCRIPT_PROJECT.audit_iw_iou",
+      "scripts.SCRIPT_PROJECT.bootstrap_unet_events": "scripts.SCRIPT_PROJECT.bootstrap_events",
+      "scripts.SCRIPT_PROJECT.diagnose_unet_event_gap": "scripts.SCRIPT_PROJECT.diagnose_event_gap",
+      "scripts.SCRIPT_PROJECT.evaluate_unet": "scripts.SCRIPT_PROJECT.evaluate_checkpoint",
+      "scripts.SCRIPT_PROJECT.evaluate_unet_eoa": "scripts.SCRIPT_PROJECT.evaluate_eoa",
+      "scripts.SCRIPT_PROJECT.evaluate_unet_eoa_diagnostics": "scripts.SCRIPT_PROJECT.analyze_eoa",
+      "scripts.SCRIPT_PROJECT.evaluate_unet_eoa_flip_tta": "scripts.SCRIPT_PROJECT.evaluate_eoa_flip_tta",
+      "scripts.SCRIPT_PROJECT.evaluate_unet_erm": "scripts.SCRIPT_PROJECT.evaluate_erm",
+      "scripts.SCRIPT_PROJECT.evaluate_unet_oof_source_reference": "scripts.SCRIPT_PROJECT.evaluate_oof_source_reference",
+      "scripts.SCRIPT_PROJECT.report_unet": "scripts.SCRIPT_PROJECT.report_runs",
+      "scripts.SCRIPT_PROJECT.run_ccla_crossfit": "scripts.SCRIPT_PROJECT.run_crossfit_ccla",
+      "scripts.SCRIPT_PROJECT.run_ccla_crossfit_eoa": "scripts.SCRIPT_PROJECT.run_crossfit_ccla_eoa",
+      "scripts.SCRIPT_PROJECT.train_unet": "scripts.SCRIPT_PROJECT.train_model",
+      "scripts.SCRIPT_RESEARCH.adapt_unet_event_bias": "scripts.SCRIPT_RESEARCH.adapt_event_bias",
+      "scripts.SCRIPT_RESEARCH.adapt_unet_expected_iou": "scripts.SCRIPT_RESEARCH.adapt_expected_iou",
+      "scripts.SCRIPT_RESEARCH.adapt_unet_graph_cut": "scripts.SCRIPT_RESEARCH.adapt_graph_cut",
+      "scripts.SCRIPT_RESEARCH.adapt_unet_local_context": "scripts.SCRIPT_RESEARCH.adapt_local_context",
+      "scripts.SCRIPT_RESEARCH.adapt_unet_temporal_control": "scripts.SCRIPT_RESEARCH.adapt_temporal_control",
+      "scripts.SCRIPT_RESEARCH.audit_unet_bias_failures": "scripts.SCRIPT_RESEARCH.audit_bias_failures",
+      "scripts.SCRIPT_RESEARCH.diagnose_unet_patch_gating": "scripts.SCRIPT_RESEARCH.diagnose_patch_gating",
+      "scripts.SCRIPT_RESEARCH.diagnose_unet_spatial_oracle": "scripts.SCRIPT_RESEARCH.diagnose_spatial_oracle",
+      "scripts.SCRIPT_RESEARCH.evaluate_unet_best_methods_test": "scripts.SCRIPT_RESEARCH.evaluate_method_benchmark",
+      "scripts.SCRIPT_RESEARCH.kuro_augmentation": "scripts.SCRIPT_RESEARCH.augmentation_classmix",
+      "scripts.SCRIPT_RESEARCH.run_unet_loeo": "scripts.SCRIPT_RESEARCH.run_loeo",
+      "scripts.shared.kuro_dataset": "scripts.shared.dataset_kuro",
+      "scripts.shared.unet_sma": "scripts.shared.model_sma"
+    },
+    "tests": {
+      "tests/test_unet_a3.py": "tests/test_train_model.py",
+      "tests/test_unet_loeo.py": "tests/test_run_loeo.py",
+      "tests/test_unet_sma.py": "tests/test_model_sma.py",
+      "tests/test_unet_vanilla.py": "tests/test_evaluate_erm.py",
+      "tests/test_kuro_augmentation.py": "tests/test_augmentation_classmix.py"
+    }
+  }
+}

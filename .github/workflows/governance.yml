@@ -24,7 +24,7 @@ jobs:
         if: github.event_name == 'pull_request'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: uv run --locked --no-editable python scripts/check_governance.py --base "$BASE_SHA" --event "$GITHUB_EVENT_PATH"
+        run: uv run --locked --no-editable python -m scripts.SCRIPT_PROJECT.repository check --base "$BASE_SHA" --event "$GITHUB_EVENT_PATH"
       - name: Check repository governance
         if: github.event_name != 'pull_request'
-        run: uv run --locked --no-editable python scripts/check_governance.py
+        run: uv run --locked --no-editable python -m scripts.SCRIPT_PROJECT.repository check

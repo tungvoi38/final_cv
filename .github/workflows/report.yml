@@ -27,7 +27,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-        run: uv run --locked --no-editable python scripts/generate_report.py --github
+        run: uv run --locked --no-editable python -m scripts.SCRIPT_PROJECT.repository report --github
       - name: Job summary
         run: cat reports/STATUS.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

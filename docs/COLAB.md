@@ -1,7 +1,7 @@
 # Google Colab execution
 
 The [notebook](../notebooks/colab_train.ipynb) is a setup entry point. All runtime
-logic is in `src/geoid/training/`; `scripts/train.py` is the shared CLI. Model
+logic is in `src/geoid/training/`; `scripts/SCRIPT_PROJECT/repository.py` is the shared CLI. Model
 construction, data loading and the training loop are not implemented. Today,
 `--dry-run` prints a runtime plan; execution without it fails explicitly. No data
 download, checkpoint creation or experiment record is triggered by preflight.
@@ -50,7 +50,7 @@ PowerShell local preflight:
 ```powershell
 uv sync --locked --group dev --no-editable
 $env:GEOID_DATA_ROOT = 'data/raw/geoid-flood'
-uv run --locked --no-editable python scripts/train.py --config configs/experiments/baseline.yaml --environment configs/environments/local.yaml --dry-run
+uv run --locked --no-editable python -m scripts.SCRIPT_PROJECT.repository preflight --config configs/experiments/baseline.yaml --environment configs/environments/local.yaml --dry-run
 ```
 
 Non-editable installation avoids a Windows Store Python/Unicode editable-path

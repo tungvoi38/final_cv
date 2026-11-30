@@ -10,7 +10,7 @@ proposed_by:
 related_issue: A3 temporal SAR input experiment
 related_pr: not available
 impact:
-  - scripts/train_unet.py
+  - scripts/SCRIPT_PROJECT/train_model.py
   - scripts/compare_unet_sar_delta.py
 ---
 

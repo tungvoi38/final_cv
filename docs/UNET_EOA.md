@@ -21,7 +21,7 @@ gpu_uuid=$(nvidia-smi -i "$gpu" --query-gpu=uuid --format=csv,noheader)
 mkdir -p ../artifacts
 out=$(mktemp -d "$PWD/../artifacts/a3-eoa-flip-tta-XXXXXX")
 
-CUDA_VISIBLE_DEVICES="$gpu_uuid" .venv/bin/python -u scripts/evaluate_unet_eoa.py \
+CUDA_VISIBLE_DEVICES="$gpu_uuid" .venv/bin/python -u -m scripts.SCRIPT_PROJECT.evaluate_eoa \
   calibrated --split validation --out "$out/validation"
 ```
 
@@ -31,7 +31,7 @@ writes pooled metrics and per-event counts. The evaluator verifies SHA-256 for
 the selection and its three checkpoints before inference.
 Use `calibrated --no-tta` to reproduce the previous calibrated baseline.
 
-For flood PR and bias diagnostics, use `scripts/evaluate_unet_eoa_diagnostics.py`
+For flood PR and bias diagnostics, use `scripts/SCRIPT_PROJECT/analyze_eoa.py`
 with `--validation-dir` pointing to the saved Flip TTA validation comparison
 and `--out` pointing to a fresh directory. The script checks the complete
 validation bias sweep before a single test forward pass. Use
@@ -90,7 +90,7 @@ for seed in 42 43 44; do
   log="$out/$run_id.log"
   printf 'Theo dõi: tail -f %q\n' "$log"
 
-  .venv/bin/python -u scripts/train_unet.py \
+  .venv/bin/python -u -m scripts.SCRIPT_PROJECT.train_model \
     --repo . --raw "$raw" --out "$out" --run-id "$run_id" \
     --epochs 15 --batch-size 2 --seed "$seed" --workers 2 \
     --optimizer adamw --loss ce_dice \
@@ -121,7 +121,7 @@ nvidia-smi -i "$gpu"
 gpu_uuid=$(nvidia-smi -i "$gpu" --query-gpu=uuid --format=csv,noheader)
 
 CUDA_VISIBLE_DEVICES="$gpu_uuid" \
-.venv/bin/python -u scripts/evaluate_unet_eoa.py validation \
+.venv/bin/python -u -m scripts.SCRIPT_PROJECT.evaluate_eoa validation \
   --protocol "$out/protocol.json" \
   --runs "$out/a3-eoa-seed42" "$out/a3-eoa-seed43" "$out/a3-eoa-seed44" \
   --out "$out/comparison"
@@ -141,7 +141,7 @@ Reuse the same `out` and `gpu_uuid` variables.
 
 ```bash
 CUDA_VISIBLE_DEVICES="$gpu_uuid" \
-.venv/bin/python -u scripts/evaluate_unet_eoa.py test --out "$out/comparison"
+.venv/bin/python -u -m scripts.SCRIPT_PROJECT.evaluate_eoa test --out "$out/comparison"
 ```
 
 The test command requires completed validation output, checks the selection

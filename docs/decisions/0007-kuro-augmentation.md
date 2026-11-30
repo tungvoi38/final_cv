@@ -10,7 +10,7 @@ proposed_by:
 related_issue: user-task-kuro-augmentation
 related_pr: not available
 impact:
-  - scripts/kuro_augmentation.py
+  - scripts/SCRIPT_RESEARCH/augmentation_classmix.py
   - src/geoid/dg/mixstyle.py
   - notebooks/kuro_augmentation_qc.ipynb
 ---

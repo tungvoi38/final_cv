@@ -10,7 +10,7 @@ proposed_by:
 related_issue: Seed-42 temporal attention ablation
 related_pr: not available
 impact:
-  - scripts/train_unet.py
+  - scripts/SCRIPT_PROJECT/train_model.py
   - scripts/unet_temporal_attention.py
   - scripts/evaluate_unet_temporal_attention.py
 ---

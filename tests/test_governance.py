@@ -5,7 +5,7 @@ import pytest
 import yaml
 
 from geoid.config import validate_configs
-from scripts.check_governance import check_pr, check_repository, protected, read_adr
+from scripts.SCRIPT_PROJECT.repository import check_pr, check_repository, protected, read_adr
 
 ROOT = Path(__file__).resolve().parents[1]
 

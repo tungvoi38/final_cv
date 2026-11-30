@@ -10,9 +10,9 @@ proposed_by:
 related_issue: A3 reproduction audit
 related_pr: not available
 impact:
-  - scripts/train_unet.py
-  - scripts/evaluate_unet.py
-  - tests/test_unet_a3.py
+  - scripts/SCRIPT_PROJECT/train_model.py
+  - scripts/SCRIPT_PROJECT/evaluate_checkpoint.py
+  - tests/test_train_model.py
 ---
 
 ## Context

@@ -1,75 +1,117 @@
-# GEOID-Flood Domain Generalization
+# Towards Robust Cross-Event Flood Segmentation
 
-Domain generalization for multimodal flood segmentation across unseen flood events.
-This repository is a lightweight foundation for five developers and their coding
-agents. Research models, preprocessing, DG algorithms and training are **not yet
-implemented**. All five initial research/runtime ADRs are **proposed**, not approved.
+**From Model Stability to Decision Optimization** — Computer Vision project on
+the pinned Kuro Siwo release. The implemented path is ResNet50–U-Net with SAR/DEM,
+Vanilla ERM, SMA/EoA, threshold diagnostics and OOF decision optimization.
 
-The proposed inputs are pre/post Sentinel-1 VV/VH, pre-event Sentinel-2 and DEM;
-the proposed study compares ResNet50-U-Net and TerraMind-B with ClassMix,
-MixStyle and CORAL variants. Dataset revision, event isolation and modality
-semantics require verification before implementation.
+The repository also contains exploratory methods and the earlier GEOID bootstrap.
+Their presence does not establish experimental validation. Historical results live
+on the research machine; this checkout does not include data, weights or predictions.
 
 ## Start here
 
-- [Architecture and responsibilities](docs/ARCHITECTURE.md)
-- [Shared contracts](docs/CONTRACTS.md) and [proposed ADRs](docs/decisions/README.md)
-- [Contributing and GitHub setup](docs/CONTRIBUTING.md); [agent instructions](AGENTS.md)
-- [Data provenance and acquisition policy](data/README.md)
-- [Google Colab GPU setup](docs/COLAB.md) and [notebook](notebooks/colab_train.ipynb)
-- [Milestones](docs/ROADMAP.md) and [generated status](reports/STATUS.md)
+Follow the [project runbook](scripts/SCRIPT_PROJECT/README.md) in this order:
 
-## Installation and checks
+**01 Data Preparation → 02 Vanilla ERM → 03 Model Stabilization →
+04 Threshold Diagnosis → 05 OOF Cross-Fitting → 06 Decision Optimization →
+07 Evaluation and Analysis.**
 
-Use Python 3.11 (3.12 supported) and uv. From this repository in PowerShell:
+The runbook gives Linux/Bash commands, required inputs, outputs and reuse paths,
+including [machine-specific paths](scripts/SCRIPT_PROJECT/README.md#các-đường-dẫn-bạn-cần-sửa)
+and [embedded historical paths](scripts/SCRIPT_PROJECT/README.md#đường-dẫn-nhúng-trong-json-đổi-biến-shell-chưa-đủ).
+Changing shell variables alone does not relocate frozen artifacts. Some commands
+require the original path layout and source snapshot; this is not a complete
+from-scratch reproduction using only the checkout.
+The order describes the report: cross-split threshold analysis in step 04 needs
+the existing OOF caches from step 05, or must wait until they have been generated.
+Read the prerequisite list before launching any command. Installation does not
+automatically run experiments.
 
-```powershell
+## Environment
+
+Run from the repository root. Python 3.11/3.12 is supported. Core infrastructure
+dependencies are locked by `uv.lock`:
+
+```bash
 uv sync --locked --group dev --no-editable
-uv run --locked --no-editable ruff check .
-uv run --locked --no-editable ruff format --check .
 uv run --locked --no-editable pytest -q
-uv run --locked --no-editable python scripts/check_governance.py
-uv run --locked --no-editable python scripts/generate_report.py
-uv run --locked --no-editable python scripts/train.py --config configs/experiments/baseline.yaml --environment configs/environments/local.yaml --dry-run
+uv run --locked --no-editable python -m scripts.SCRIPT_PROJECT.repository check
 ```
 
-Non-editable installation avoids the observed Windows Store Python Unicode-path
-issue. The lock contains lightweight infrastructure dependencies only. Core tests
-need no GPU, real data, weights, cloud credentials or MLflow server. Local CPU
-preflight works without PyTorch. Colab uses its installed GPU torch through a
-system-site-packages environment; its version is recorded outside the core lock.
+For the U-Net pipeline, use the original run's `requirements.txt` when available.
+The recorded source environment is Python 3.12.3, torch 2.8.0+cu126, SMP 0.5.0
+and an RTX A5000; the exact historical TorchVision/trainer snapshots are not
+fully available. A compatible setup is not proof of bitwise historical replay.
+See [environment setup](scripts/SCRIPT_PROJECT/README.md#environment-and-paths)
+for GPU installation and the separate CPU verification environment.
 
-## Layout
+Training, AMP inference and OOF export require CUDA. OOF/LOEO/training locks use
+POSIX `fcntl`, so use Linux or WSL2. CPU can run saved-count analyses and synthetic
+tests; some CPU analyses still import torch through shared helpers.
+`--help` does not train, download weights or open the dataset.
+
+## Layout and entry points
 
 ```text
-.github/             ownership, issue/PR templates, CI/governance/report workflows
-docs/                architecture, contracts, roadmap, Colab and proposed decisions
-configs/             data, models, experiments and environment YAML
-src/geoid/           data, models, DG, training, evaluation, tracking boundaries
-scripts/             pipeline entry points, governance checks and report generator
-tests/               synthetic contracts, safety, runtime and infrastructure checks
-notebooks/           minimal Colab setup and CLI invocation
-reports/             explicit progress records and generated status
-data/                provenance documentation; raw/processed data are ignored
+scripts/
+  SCRIPT_PROJECT/    report pipeline, OOF orchestration, infrastructure CLIs
+  SCRIPT_RESEARCH/   exploratory adaptation, CCLA, spatial methods, LOEO
+  shared/            dataset, SMA, fold/cache utilities, table I/O, source paths
+configs/             original frozen recipes and bootstrap configurations
+src/geoid/           earlier infrastructure and proposed DG/model interfaces
+notebooks/           raw acquisition, preprocessing/QC, Colab bootstrap
+tests/               synthetic and structural regression checks
+docs/                protocols, handoff, migration map and audit
+reports/             preserved historical infrastructure reports
+outputs/             ignored local run/evaluation outputs
 ```
 
-## Research and data policy
+Use package entry points:
 
-Preserve official splits and verify event disjointness; do not silently reconcile
-an AoI split with an unseen-event claim. Fit normalization only on training data.
-No bootstrap command downloads the dataset or trains models. The acquisition CLI
-defaults to dry run and stops until an immutable official revision and explicit
-file sizes/checksums are configured. Keep data in `data/raw/geoid-flood/`, derived
-artifacts in `data/processed/`, and weights/run artifacts in ignored directories.
+CLI filenames follow `verb_subject.py`; shared libraries use descriptive nouns
+such as `dataset_kuro.py` and `model_sma.py`. The U-Net trainer is `train_model.py`.
 
-## Collaboration and reporting
+```bash
+python -m scripts.SCRIPT_PROJECT.train_model --help
+python -m scripts.SCRIPT_PROJECT.run_crossfit_ccla_eoa --help
+python -m scripts.SCRIPT_RESEARCH.adapt_graph_cut --help
+```
 
-Use scoped feature branches, attributed PRs and L0-L3 decision classification.
-L2/L3 requires an ADR and Research Lead review. CODEOWNERS routes initial review
-to @tungvoi38; GitHub protections still require administrator setup and verification.
-AGENTS.md is canonical across tools; load it explicitly if a tool does not.
+The old flat `python scripts/<name>.py` entry points have been replaced. There
+are no duplicate compatibility scripts. The full [old–new mapping and audit](docs/SCRIPTS_REFACTOR.md)
+includes the final tree. Import shared code through `scripts.shared` from the
+checkout root. `scripts` is a checkout package; the core wheel installs `geoid`.
 
-The offline report reads Git metadata, ADRs, explicit progress evidence, roadmap
-and any reviewed run records. `--github` adds bounded read-only API snapshots;
-unavailable sources remain visible. CI publishes reports as artifacts and summaries,
-never uncontrolled commits. No experiments or benchmark results are claimed.
+## Reuse and scientific scope
+
+- **Validation-selected:** raw online epochs 14/9/10 for the historical Vanilla
+  seeds; best-SMA epochs 14/18/20 for EoA, with optional Flip TTA and locked +0.95.
+- **Fixed epoch 20:** the three-seed SMA EoA+Flip used by OOF/historical threshold
+  studies. Its footprint-filtered validation scope has 959 patches, versus the
+  1,000 official validation patches in the selected-checkpoint comparison.
+- **Source-only:** OOF scalar F1 and event-macro IoU thresholds. **Target-unlabeled
+  adaptation:** IW-IoU. **Oracle:** target-label-dependent diagnostics only.
+- Historical test curves, oracles and method comparisons are **exploratory**.
+  Repeated inspection causes test-set erosion; do not present them as a new
+  untouched final test or tune against them. Geographic footprint checks do not
+  establish parent-scene independence.
+
+Configs, dataset revisions, hashes and saved results are preserved. Never edit an
+old hash lock to make refactored source pass. Resume and staged evaluators that pin
+source hashes may require their original checkout. The audit explains the limits.
+The complete 20-epoch paired test diagnostic is **not available** in this checkout;
+missing observations must remain missing.
+
+## Further documentation
+
+- [Project runbook](scripts/SCRIPT_PROJECT/README.md)
+- [Research extensions and their dependencies](scripts/SCRIPT_RESEARCH/README.md)
+- [Research handoff and historical run IDs](docs/KURO_SIWO_RESEARCH_HANDOFF.md)
+- [Migration audit, limitations and verification](docs/SCRIPTS_REFACTOR.md)
+- [Architecture](docs/ARCHITECTURE.md), [contracts](docs/CONTRACTS.md),
+  [ADRs](docs/decisions/README.md), [contributing](docs/CONTRIBUTING.md)
+
+GEOID configuration checks use `repository preflight --dry-run`; its training
+execution remains unimplemented. The unavailable `evaluate.py` stub was removed.
+Use `train_model` for the implemented Kuro experiment. All research ADRs remain
+proposed; implementation and tests do not grant Research Lead approval.

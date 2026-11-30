@@ -6,7 +6,7 @@ import pytest
 import yaml
 
 from geoid.tracking.experiments import comparable, validate_run, write_run
-from scripts.generate_report import generate, github_activity
+from scripts.SCRIPT_PROJECT.repository import generate, github_activity
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -77,7 +77,7 @@ def test_github_unavailable_is_explicit(monkeypatch):
     def unavailable(*args, **kwargs):
         raise OSError("network unavailable")
 
-    monkeypatch.setattr("scripts.generate_report.urlopen", unavailable)
+    monkeypatch.setattr("scripts.SCRIPT_PROJECT.repository.urlopen", unavailable)
     activity, missing = github_activity("owner/repo")
     assert activity == {} and len(missing) == 3
 

@@ -10,7 +10,7 @@ proposed_by:
 related_issue: user-task-kuro-raw-handoff
 related_pr: not available
 impact:
-  - scripts/kuro_dataset.py
+  - scripts/shared/dataset_kuro.py
   - notebooks/kuro_download.ipynb
   - notebooks/kuro_preprocess.ipynb
 ---

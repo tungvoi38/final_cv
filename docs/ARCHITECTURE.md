@@ -1,5 +1,13 @@
 # Research architecture
 
+Current Kuro script navigation is described in [the structural migration audit](SCRIPTS_REFACTOR.md)
+and [proposed ADR-0020](decisions/0020-script-organization.md): report commands live
+under `scripts/SCRIPT_PROJECT`, extensions under `scripts/SCRIPT_RESEARCH`, and
+shared dataset/SMA/cache code under `scripts/shared`. This packaging update does
+not approve a research protocol. The original GEOID proposal below remains a
+historical design; implemented Kuro code and its distinct protocols are documented
+in [the project runbook](../scripts/SCRIPT_PROJECT/README.md).
+
 Status: proposed research design, bootstrap infrastructure only. Research Lead:
 @tungvoi38. Contract version: `0.1-proposed`. No research ADR is accepted yet.
 

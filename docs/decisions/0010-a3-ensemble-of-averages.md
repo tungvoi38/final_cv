@@ -10,9 +10,9 @@ proposed_by:
 related_issue: Kuro Siwo EoA implementation
 related_pr: not available
 impact:
-  - scripts/train_unet.py
-  - scripts/unet_sma.py
-  - scripts/evaluate_unet_eoa.py
+  - scripts/SCRIPT_PROJECT/train_model.py
+  - scripts/shared/model_sma.py
+  - scripts/SCRIPT_PROJECT/evaluate_eoa.py
   - configs/experiments/unet_a3_eoa.json
 ---
 

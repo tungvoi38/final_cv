@@ -28,10 +28,10 @@ redistribution. Authentication requirements have not been tested.
 Default command is an offline dry run and currently exits with a clear blocker:
 
 ```powershell
-uv run --locked --no-editable python scripts/download_data.py
-uv run --locked --no-editable python scripts/download_data.py --mode sample --dry-run
-uv run --locked --no-editable python scripts/download_data.py --verify-only
-uv run --locked --no-editable python scripts/inspect_data.py data/manifests/reviewed.json --raw-root data/raw/geoid-flood
+uv run --locked --no-editable python -m scripts.SCRIPT_PROJECT.repository download
+uv run --locked --no-editable python -m scripts.SCRIPT_PROJECT.repository download --mode sample --dry-run
+uv run --locked --no-editable python -m scripts.SCRIPT_PROJECT.repository download --verify-only
+uv run --locked --no-editable python -m scripts.SCRIPT_PROJECT.repository inspect data/manifests/reviewed.json --raw-root data/raw/geoid-flood
 ```
 
 Before acquisition, a reviewed config must pin the same 40-character dataset

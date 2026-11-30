@@ -10,7 +10,7 @@ proposed_by:
 related_issue: A3 11-channel ablation suite
 related_pr: not available
 impact:
-  - scripts/train_unet.py
+  - scripts/SCRIPT_PROJECT/train_model.py
   - scripts/unet_ablation.py
   - scripts/fit_unet_ablation_stats.py
   - scripts/evaluate_unet_ablation.py

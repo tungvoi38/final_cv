@@ -10,8 +10,8 @@ proposed_by:
 related_issue: A3 performance investigation
 related_pr: not available
 impact:
-  - scripts/train_unet.py
-  - tests/test_unet_a3.py
+  - scripts/SCRIPT_PROJECT/train_model.py
+  - tests/test_train_model.py
 ---
 
 ## Context

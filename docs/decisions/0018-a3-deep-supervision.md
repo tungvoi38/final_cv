@@ -10,9 +10,9 @@ proposed_by:
 related_issue: Seed-42 deep supervision ablation
 related_pr: not available
 impact:
-  - scripts/train_unet.py
+  - scripts/SCRIPT_PROJECT/train_model.py
   - scripts/unet_deep_supervision.py
-  - scripts/evaluate_unet_eoa.py
+  - scripts/SCRIPT_PROJECT/evaluate_eoa.py
 ---
 
 ## Context

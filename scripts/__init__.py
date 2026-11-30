@@ -1,1 +1,1 @@
-"""Repository infrastructure command-line tools."""
+"""Report, research and shared modules; run CLI modules from the checkout root."""
