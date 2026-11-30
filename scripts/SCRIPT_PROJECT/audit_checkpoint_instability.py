@@ -3,9 +3,11 @@
 
 import argparse
 import hashlib
+import json
 import re
 from functools import lru_cache
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import matplotlib
 
@@ -15,7 +17,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import torch
-from scipy.stats import spearmanr
+from scipy.stats import rankdata, spearmanr
 
 from scripts.shared.model_sma import selected_epoch
 
@@ -141,7 +143,7 @@ def rank_validation(rows):
     return ordered
 
 
-def check_selection(folder, summary, ranked, member):
+def check_selection(folder, summary, ranked, member, *, historical=True):
     model = ranked[0]["model"]
     weight_key, _, _, filename = KEYS[model]
     best = ranked[0]
@@ -176,7 +178,7 @@ def check_selection(folder, summary, ranked, member):
         epoch_path.samefile(path) or digest(epoch_path) == member["sha256"],
         f"Best artifact differs: {path}",
     )
-    if model == "sma":
+    if historical and model == "sma":
         require(
             best["epoch"] == SMA_EPOCHS[best["seed"]], "Unexpected SMA epoch for this frozen study"
         )
@@ -352,7 +354,7 @@ def cross_seed(summary):
     return result
 
 
-def plot_trajectories(out, rows, seed):
+def plot_trajectories(out, rows, seed, *, test_label="Historical test"):
     fig, axes = plt.subplots(2, 2, figsize=(11, 6.5), sharex=True, sharey="row")
     for j, model in enumerate(MODELS):
         group = sorted(
@@ -375,7 +377,7 @@ def plot_trajectories(out, rows, seed):
             ax.scatter(
                 [row["epoch"] for row in paired],
                 [100 * row[f"test_{metric}"] for row in paired],
-                label=f"Historical test ({len(paired)}/20)",
+                label=f"{test_label} ({len(paired)}/20)",
                 color="#b95420",
                 zorder=3,
             )
@@ -394,10 +396,142 @@ def plot_trajectories(out, rows, seed):
     plt.close(fig)
 
 
+def fresh_plan(run, selection_path):
+    selection = read_json(selection_path)
+    settings = selection["training"]
+    rows, verified = [], []
+    for seed in SEEDS:
+        folder, summary, trajectory = read_trajectory(run, seed)
+        config = read_json(folder / "config.json")
+        for key in ("raw", "head", "batch_size", "workers", "loss"):
+            require(config[key] == settings[key], f"Selection setting mismatch: {key}")
+        for model in MODELS:
+            group = [row for row in trajectory if row["model"] == model]
+            ranked = rank_validation(group)
+            (member,) = (m for m in selection[model] if m["seed"] == seed)
+            verified.append(check_selection(folder, summary, ranked, member, historical=False))
+            for row in group:
+                row["checkpoint_sha256"] = digest(Path(row["checkpoint"]))
+            rows.extend(group)
+    return dict(selection_sha256=digest(selection_path), settings=settings, rows=rows,
+                verified=verified, test_use="post-hoc diagnostics only",
+                source_sha256=digest(Path(__file__)))
+
+
+def write_json(path, data):
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(data, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    temporary.replace(path)
+
+
+def write_fresh_csv(path, rows):
+    with TemporaryDirectory(dir=path.parent) as tmp:
+        temporary = Path(tmp) / path.name
+        write_csv(temporary, rows)
+        temporary.replace(path)
+
+
+def evaluate_fresh(run, selection_path, out):
+    from torch.utils.data import DataLoader
+
+    from scripts.SCRIPT_PROJECT.evaluate_eoa import pre_variability_inputs
+    from scripts.SCRIPT_PROJECT.train_model import build_model, seed_everything, validate
+    from scripts.shared.dataset_kuro import KuroDataset, RawArchive
+
+    require(torch.cuda.is_available(), "CUDA is required for Full20 evaluation")
+    plan = fresh_plan(run, selection_path)
+    out.mkdir(parents=True, exist_ok=True)
+    protocol = out / "protocol.json"
+    if protocol.exists():
+        require(read_json(protocol) == plan, "Output directory belongs to a different evaluation")
+    else:
+        write_json(protocol, plan)
+    identity = digest(protocol)
+    points = out / "test_points"
+    points.mkdir(exist_ok=True)
+    settings = plan["settings"]
+    seed_everything(SEEDS[0])
+    device = torch.device("cuda")
+    archive = RawArchive(settings["raw"])
+    dataset = KuroDataset(archive, "test")
+    require(len(dataset) == 2000 and dataset.rows.actid.nunique() == 10, "Unexpected test scope")
+    loader = DataLoader(dataset, batch_size=settings["batch_size"], shuffle=False,
+                        num_workers=settings["workers"], persistent_workers=settings["workers"] > 0)
+    model = build_model(settings["head"], encoder_weights=None, sar_delta=True,
+                        pre_variability=True).to(device)
+    for row in plan["rows"]:
+        point = points / f"{row['seed']}-{row['model']}-{row['epoch']:03d}.json"
+        if point.exists():
+            saved = read_json(point)
+            require(saved["protocol_sha256"] == identity, f"Stale test evaluation: {point}")
+        else:
+            checkpoint = torch.load(row["checkpoint"], map_location="cpu", weights_only=True, mmap=True)
+            model.load_state_dict(checkpoint[row["weights_key"]], strict=True)
+            del checkpoint
+            result = validate(model, loader, device, pre_variability_inputs, settings["loss"])
+            archive.check_unchanged()
+            saved = dict(protocol_sha256=identity, **{key: result[key] for key in METRICS})
+            write_json(point, saved)
+            print(f"Evaluated {point.stem}", flush=True)
+        attach_test(row, saved, point)
+    return plan["rows"], plan["verified"]
+
+
+def fresh_report(out, rows, summary, cross):
+    pooled = [r for r in summary if r["metric"] == "pooled_miou"]
+    def reduction(online, sma):
+        return 100 * (1 - sma / online) if online else None
+
+    metrics = ("top5_test_range_pp", "top5_test_std_pp")
+    relative = []
+    for seed in (*SEEDS, "mean"):
+        results = {}
+        for metric in metrics:
+            online, sma = (
+                float(np.mean([r[metric] for r in pooled if r["model"] == model
+                               and (seed == "mean" or r["seed"] == seed)]))
+                for model in MODELS
+            )
+            results[f"{metric}_reduction_pct"] = reduction(online, sma)
+        relative.append(dict(seed=seed, **results))
+    online, sma = (r["std_pp"] for r in cross
+                   if r["metric"] == "pooled_miou" and r["split"] == "test")
+    relative[-1]["cross_seed_std_reduction_pct"] = reduction(online, sma)
+    for row in relative[:-1]:
+        row["cross_seed_std_reduction_pct"] = None
+    write_fresh_csv(out / "variability_reduction.csv", relative)
+
+    fig, axes = plt.subplots(3, 2, figsize=(9, 11), sharex=True, sharey=True)
+    eoa = []
+    for stats, ax in zip(pooled, axes.flat, strict=True):
+        group = [r for r in rows if (r["seed"], r["model"]) == (stats["seed"], stats["model"])]
+        ax.scatter(rankdata([-r["val_pooled_miou"] for r in group]),
+                   rankdata([-r["test_pooled_miou"] for r in group]))
+        ax.plot([1, 20], [1, 20], color=".7", linestyle="--")
+        ax.set(title=f"{stats['seed']} {stats['model']} · ρ={stats['spearman_rho']}",
+               xlabel="Validation rank", ylabel="Test rank")
+        if stats["model"] == "sma":
+            top_test = [r["test_pooled_miou"] for r in group if r["validation_rank"] in range(1, 6)]
+            for role, epoch in (("best_validation", stats["best_epoch"]), ("fixed_epoch20", 20)):
+                row = group[epoch - 1]
+                eoa.append(dict(seed=stats["seed"], role=role, epoch=epoch,
+                                validation_rank=row["validation_rank"],
+                                in_top5=row["validation_rank"] in range(1, 6),
+                                inside_top5_test_band=min(top_test) <= row["test_pooled_miou"] <= max(top_test)))
+    fig.tight_layout()
+    fig.savefig(out / "rank_scatter.png", dpi=170)
+    plt.close(fig)
+    write_fresh_csv(out / "eoa_stability.csv", eoa)
+    write_json(out / "results.json", dict(epoch_metrics=rows, summary=summary, best_across_seeds=cross,
+                                          variability_reduction=relative, eoa_stability=eoa))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--fresh-selection", type=Path,
+                        help="Selection from evaluate_fresh_eoa; evaluate missing test points with CUDA")
     parser.add_argument(
         "--historical-epochs",
         nargs="*",
@@ -407,31 +541,41 @@ def main():
         "weights_key/checkpoint_sha256 and test metrics",
     )
     args = parser.parse_args()
-    if args.out.exists():
+    if args.fresh_selection and args.historical_epochs:
+        parser.error("--fresh-selection cannot be combined with --historical-epochs")
+    if args.out.exists() and not args.fresh_selection:
         parser.error("--out must be a new directory")
-    rows, verified = load_run(args.run.resolve(), args.historical_epochs)
+    if args.fresh_selection:
+        rows, verified = evaluate_fresh(args.run.resolve(), args.fresh_selection.resolve(), args.out)
+    else:
+        rows, verified = load_run(args.run.resolve(), args.historical_epochs)
+        args.out.mkdir(parents=True, exist_ok=False)
     summary, top = summarize(rows)
-    args.out.mkdir(parents=True, exist_ok=False)
-    write_csv(args.out / "epoch_metrics.csv", rows)
-    write_csv(args.out / "selection_verification.csv", verified)
-    write_csv(args.out / "summary.csv", summary)
-    write_csv(args.out / "top5.csv", top)
-    write_csv(args.out / "best_across_seeds.csv", cross_seed(summary))
+    save_table = write_fresh_csv if args.fresh_selection else write_csv
+    save_table(args.out / "epoch_metrics.csv", rows)
+    save_table(args.out / "selection_verification.csv", verified)
+    save_table(args.out / "summary.csv", summary)
+    save_table(args.out / "top5.csv", top)
+    cross = cross_seed(summary)
+    save_table(args.out / "best_across_seeds.csv", cross)
+    test_label = "Test (post hoc)" if args.fresh_selection else "Historical test"
     for seed in SEEDS:
-        plot_trajectories(args.out, rows, seed)
+        plot_trajectories(args.out, rows, seed, test_label=test_label)
+    if args.fresh_selection:
+        fresh_report(args.out, rows, summary, cross)
     paired = sum(row["test_pooled_miou"] is not None for row in rows)
     (args.out / "README.md").write_text(
         "# Checkpoint instability audit\n\n"
         f"Run: {args.run.resolve()}\n\n"
         f"Coverage: {len(rows)} validation records; {paired} "
-        f"paired historical test mIoU records.\n\n"
+        f"paired {test_label.lower()} mIoU records.\n\n"
         "Rank and top five use validation pooled mIoU with earlier-epoch tie breaks. "
         "Blank test values are NOT AVAILABLE. Test top-five ranges and population std require five "
         "historical observations. Spearman is computed separately per metric on at least three "
         "nonconstant paired epochs. The two-sided SciPy p-value is nominal and does not account "
         "for dependence along the training trajectory or selective test availability. "
-        "Cross-seed std uses ddof=0. All figures plot historical test observations as points. "
-        "This report does not run model inference.\n",
+        "Cross-seed std uses ddof=0. Test observations are plotted as points and used only "
+        "for retrospective diagnosis.\n",
         encoding="utf-8",
     )
     print(f"{len(rows)} validation records, {paired} historical test pairs: {args.out}", flush=True)

@@ -1,5 +1,10 @@
 # Project runbook
 
+Máy mới bắt đầu ở [hướng dẫn train và chẩn đoán từ raw](../../docs/KURO_FROM_RAW.md).
+
+Nếu bạn chỉ muốn lấy bảng và biểu đồ, bắt đầu với
+[hướng dẫn chạy nhanh](../../docs/KURO_REPRODUCTION.md).
+
 Trình tự report: **Data Preparation → Vanilla ERM → Model Stabilization →
 Threshold Diagnosis → OOF Cross-Fitting → Decision Optimization → Evaluation**.
 Các lệnh dưới đây chạy bằng Bash, từ repo root, sau khi kích hoạt môi trường.
@@ -28,7 +33,7 @@ nếu dùng bản chưa commit. Cài sẵn `git`, `uv`, Python 3.12 và driver G
 với bản PyTorch định dùng. Trong **Bash của Linux/WSL2**, sửa đường dẫn sau:
 
 ```bash
-export REPO="/home/your_name/projects/Final_project"
+export REPO="/home/phun/tung/test/final_cv"  # SỬA khi dùng máy khác
 cd "$REPO"
 test -f pyproject.toml
 test -f scripts/SCRIPT_PROJECT/train_model.py
@@ -38,7 +43,9 @@ Ví dụ repo trên ổ D: trong WSL dùng `/mnt/d/.../Final_project`, không d�
 `D:\...`. Luôn đặt đường dẫn trong dấu `"..."` khi có khoảng trắng. Lệnh Bash,
 heredoc và `export` bên dưới không thể dán nguyên khối vào PowerShell.
 
-Linux/WSL2, Python 3.12, CUDA GPU cho training/inference. CPU đủ cho thống kê từ
+Trên máy nghiên cứu, dùng `source .venv/bin/activate` để dùng môi trường đã kiểm.
+Bộ lệnh chạy experiment dùng Linux/WSL2 và Python 3.12. Training/inference cần CUDA GPU.
+CPU đủ cho thống kê từ
 confusion matrices. Cài đúng environment snapshot của run cũ nếu có. Khi không
 có, môi trường sau phục vụ chạy code, không bảo đảm exact historical retraining:
 
@@ -83,19 +90,27 @@ Tên thư mục cha có thể khác; tên thư mục run và cấu trúc bên tr
 
 ```bash
 set -euo pipefail
-export KURO_ROOT="/mnt/storage/kuro_siwo"       # SỬA: nơi chứa bộ dữ liệu/runs đã chép
+export KURO_ROOT="/DATA/phun/kuro_siwo"        # SỬA khi dùng máy khác
+export HF_HOME="$KURO_ROOT/.hf"                 # Cache ImageNet đã lưu
+export HF_HUB_OFFLINE=1
 export RAW="$KURO_ROOT/raw/geobench_kuro_siwo.tortilla"
 export FULL="$KURO_ROOT/eoa/a3-pre-variability-eoa-full20-dBl4IU"
 export SELECTION="$FULL/comparison/selection.json"
 export PILOT="$KURO_ROOT/a3-ccla-crossfit-pilot-k4h5Au"
 export OOF="$KURO_ROOT/a3-ccla-crossfit-eoa-i6QSLo"
 export HIST="$KURO_ROOT/a3-best-methods-test-bhrsk8"
-export ARTIFACTS="/mnt/storage/artifacts"      # SỬA: giữ nguyên các thư mục con
-export ABLATION="/mnt/storage/run/a3-11ch-ablation-yd6pBu/results/ablation.csv" # SỬA
+export ARTIFACTS="$(dirname "$REPO")/artifacts"
+export RUNS="$(dirname "$REPO")/run"
+export ABLATION="$RUNS/a3-11ch-ablation-yd6pBu/results/ablation.csv"
+export AUDIT="$RUNS/a3-ccla-crossfit-audit-1nLYTP"
 export OUTPUT_ROOT="$REPO/outputs"            # SỬA nếu cần ổ khác đủ dung lượng
 mkdir -p "$OUTPUT_ROOT"
 export OUT="$(mktemp -d "$OUTPUT_ROOT/report-XXXXXXXX")"
-uv pip freeze > "$OUT/environment.txt"
+if command -v uv >/dev/null; then
+  uv pip freeze > "$OUT/environment.txt"
+else
+  python -m pip freeze > "$OUT/environment.txt"
+fi
 git rev-parse HEAD > "$OUT/source_commit.txt"
 git diff --binary > "$OUT/source_changes.patch"
 ```
@@ -167,35 +182,16 @@ nhánh lịch sử đó chưa chạy được trên máy hiện tại; sửa cá
 
 ### Kiểm tra trước khi chạy tác vụ tốn tài nguyên
 
-Chạy kiểm tra nhỏ dưới đây trong cùng Bash session, sau khi sửa các biến. Nó chỉ
-kiểm tra vị trí top-level và đọc selection, không tải dữ liệu/weights hay inference.
-Biến nào báo thiếu thì chỉ bỏ qua nếu không chạy bước phụ thuộc nó:
+Kiểm tra các đầu vào lịch sử và MLflow trên máy nghiên cứu từ thư mục gốc repo:
 
 ```bash
-python - <<'PY'
-import json, os
-from pathlib import Path
-for key in ('RAW', 'FULL', 'SELECTION', 'OOF', 'HIST', 'ARTIFACTS', 'ABLATION'):
-    p = Path(os.environ[key])
-    print(key, 'OK' if p.exists() else 'MISSING', p)
-p = Path(os.environ['SELECTION'])
-if p.is_file():
-    selection = json.loads(p.read_text())
-    refs = [selection['protocol']['training']['raw']]
-    refs += [m['checkpoint'] for kind in ('online', 'sma') for m in selection[kind]]
-    for value in refs:
-        q = Path(value)
-        print('EMBEDDED', 'OK' if q.is_file() else 'MISSING', q)
-PY
-python -m scripts.SCRIPT_PROJECT.train_model --help
-python -m scripts.SCRIPT_PROJECT.evaluate_erm individual audit --help
+python -m scripts.SCRIPT_PROJECT.check_reproduction \
+  --kuro-root "$KURO_ROOT" --runs "$RUNS" --artifacts "$ARTIFACTS"
 ```
 
-Đây chưa phải xác minh toàn bộ manifest/cache/hash hay dung lượng GPU/ổ đĩa.
-Bước 01 xác minh raw; mỗi evaluator tiếp tục kiểm checksum và protocol riêng.
-Đặc biệt, source locks lịch sử có thể từ chối checkout đã refactor dù mount đúng:
-khi đó cần đúng source snapshot của run, không xóa guard hoặc thay hash.
-Nếu không có snapshot đó, chỉ ghi nhận phần đã chạy được, không tuyên bố exact replay.
+Thêm `--verify-large-files` để kiểm SHA-256 của raw và checkpoints. Các evaluator
+tiếp tục kiểm manifest/cache và protocol riêng. Xem [hướng dẫn tái lập cục bộ](../../docs/KURO_REPRODUCTION.md)
+để đối chiếu vị trí, phạm vi đã chạy và source locks.
 
 | Lỗi thường gặp | Xử lý |
 |---|---|
@@ -261,7 +257,10 @@ python -m scripts.SCRIPT_PROJECT.evaluate_erm individual evaluate --out "$OUT/02
 ```
 
 Input mặc định: selection/config trong `configs/experiments/unet_a3_eoa_flip_tta.json`
-và artifacts được selection tham chiếu. Output: `metrics_by_seed.csv`, `mean_std.csv`,
+và artifacts được selection tham chiếu. Lệnh audit trên `main` đã dừng vì loader
+hash khác bản dùng lúc tạo selection. Với báo cáo hiện tại, dùng bảng Vanilla
+đã lưu trong [hướng dẫn tái lập cục bộ](../../docs/KURO_REPRODUCTION.md#phạm-vi-đã-kiểm).
+Các lệnh audit/evaluate bên trên chỉ dùng khi có source tương thích. Output: `metrics_by_seed.csv`, `mean_std.csv`,
 per-seed `best.pt`, `frozen_config.json`, `validation_events.csv`, copied training logs.
 Để không inference lại, dùng chính các bảng này từ run đã có trong handoff.
 
@@ -277,14 +276,21 @@ for seed in 42 43 44; do
     --head a3 --sar-delta --sar-pre-variability --sampling event_sqrt \
     --selection pooled_miou --averaging none 2>&1 | tee "$VANILLA_NEW/$run_id.log"
 done
-python -m scripts.SCRIPT_PROJECT.evaluate_erm individual audit --fresh-root "$VANILLA_NEW"
-python -m scripts.SCRIPT_PROJECT.evaluate_erm individual evaluate --fresh-root "$VANILLA_NEW" --out "$OUT/02_fresh_vanilla"
 ```
 
 Đây là standalone ERM; số cũ đến từ trajectory online trong run duy trì SMA.
-Không ghi đè kết quả cũ hay mặc định xem training mới là exact replay. Fresh audit
-vẫn cần original selection làm reference và kiểm config/manifest; thiếu reference
-thì phần audit này chưa thể chạy. `--resume` chỉ được hỗ trợ cho SMA, không cho ERM này.
+Audit và đánh giá lại các checkpoint vừa sinh:
+
+```bash
+python -m scripts.SCRIPT_PROJECT.evaluate_erm individual audit --fresh-root "$VANILLA_NEW"
+python -m scripts.SCRIPT_PROJECT.evaluate_erm individual evaluate \
+  --fresh-root "$VANILLA_NEW" --out "$OUT/02_fresh_vanilla"
+```
+
+`--fresh-root` cũng đọc best-online từ run SMA mới. Giữ tên
+`<tên thư mục cha>-seed<seed>` và log cùng cấp. Mặc định dùng ba seed 42/43/44.
+`--seeds 42` cho phép kiểm nhanh một seed. Tạo output riêng cho run mới.
+Resume được hỗ trợ cho SMA.
 
 ## 03. Model Stabilization
 
@@ -312,7 +318,8 @@ theo schema mô tả bởi `--help`; không lấy test để chọn epoch.
 Audit này cố định **20 epochs**, không truyền run 15 epochs vào. Handoff ghi bộ
 diagnostic 15 epochs tại
 `../artifacts/eoa_checkpoint_selection_a3-eoa-20261122-103709-e87dffdb/diagnostics_DIAGNOSTIC_ONLY`.
-Generator đầy đủ của bộ 15 epochs không có trong checkout; dùng artifacts gốc.
+Bản gốc `checkpoint_diagnostics.py` có trong thư mục này. Dùng bảng lưu sẵn
+hoặc xem [điều kiện replay](../../docs/KURO_REPRODUCTION.md#phạm-vi-đã-kiểm).
 Handoff 20 epochs chỉ ghi 120 validation rows và 6 historical test pairs.
 Top-5 range/Spearman thiếu dữ liệu phải để trống, không nội suy thành kết quả đủ 20 epochs.
 
@@ -320,31 +327,27 @@ Nếu cần tạo SMA runs mới, giữ đúng recipe và đổi duy nhất aver
 ERM ở trên; dùng thư mục mới:
 
 ```bash
-export SMA_NEW="$(mktemp -d "$OUTPUT_ROOT/sma-XXXXXXXX")"
+export FULL_NEW="$(mktemp -d "$OUTPUT_ROOT/sma-XXXXXXXX")"
 for seed in 42 43 44; do
-  run_id="$(basename "$SMA_NEW")-seed$seed"
+  run_id="$(basename "$FULL_NEW")-seed$seed"
   python -u -m scripts.SCRIPT_PROJECT.train_model --repo . --raw "$RAW" \
-    --out "$SMA_NEW" --run-id "$run_id" --epochs 20 --batch-size 2 --workers 2 --seed "$seed" \
+    --out "$FULL_NEW" --run-id "$run_id" --epochs 20 --batch-size 2 --workers 2 --seed "$seed" \
     --optimizer adamw --loss ce_dice --encoder-lr 3e-5 --decoder-lr 1e-4 --weight-decay 0.01 \
     --head a3 --sar-delta --sar-pre-variability --sampling event_sqrt \
-    --selection pooled_miou --averaging sma 2>&1 | tee "$SMA_NEW/$run_id.log"
+    --selection pooled_miou --averaging sma 2>&1 | tee "$FULL_NEW/$run_id.log"
 done
-python - <<'PY'
-import json, os
-from pathlib import Path
-selection = json.loads(Path(os.environ['SELECTION']).read_text())
-Path(os.environ['SMA_NEW'], 'protocol.json').write_text(json.dumps(selection['protocol'], indent=2))
-PY
-python -m scripts.SCRIPT_PROJECT.evaluate_eoa validation --protocol "$SMA_NEW/protocol.json" \
-  --runs "$SMA_NEW/$(basename "$SMA_NEW")-seed42" "$SMA_NEW/$(basename "$SMA_NEW")-seed43" \
-         "$SMA_NEW/$(basename "$SMA_NEW")-seed44" --out "$SMA_NEW/comparison"
+python -m scripts.SCRIPT_PROJECT.evaluate_erm individual evaluate \
+  --fresh-root "$FULL_NEW" --out "$OUT/03_fresh_online"
+python -m scripts.SCRIPT_PROJECT.evaluate_fresh_eoa \
+  --runs "$FULL_NEW" --out "$OUT/03_fresh_eoa_validation"
 ```
 
-Protocol lấy từ selection 11ch đã có, không dùng nhầm JSON 7ch/15ep làm recipe
-11ch/20ep. Kiểm tra source hash có thể từ chối protocol cũ sau refactor: giữ nguyên
-guard; dùng checkout phù hợp hoặc chuẩn bị protocol mới được review. Không sửa
-frozen config chỉ để lệnh chạy qua. `comparison/selection.json` khóa online/SMA
-riêng; không tự gán +0.95 của run cũ cho model mới.
+Full20 cần khoảng 31 GB chỉ cho 60 checkpoint theo epoch, cộng thêm best
+checkpoints, MLflow artifacts và OOF caches. Chọn `OUTPUT_ROOT` trên ổ đủ chỗ.
+`evaluate_fresh_eoa` tạo selection và khóa bias từ validation của chính run mới.
+Output gồm `selection.json`, `bias_selection.json`, confusion theo event và
+`validation_comparison.csv`. Các CLI historical calibrated tiếp tục dùng lock gốc.
+
 
 ## 04. Decision Threshold Diagnosis
 
@@ -385,13 +388,26 @@ dùng scalar OOF; không bỏ dependency này trong structural refactor.
 `manifest.json`, logits/labels/masks/SAR, `fit/oof_patch_curves.npz`, `results/`.
 Các reader xác minh hashes, patch order, coverage 4000 patch đúng một lần.
 
-Để tái tạo, phải có audit directory gốc chứa cả ba file:
+Để tái tạo, dùng audit directory gốc tại `$AUDIT` trên máy nghiên cứu, chứa cả ba file:
 `proposed_train_crossfit_manifest.json`, `proposed_validation_scope.json`,
-`full_train_epoch20_checkpoints.csv`. Generator của audit này **không có trong repo**;
-thiếu chúng thì bước plan bị chặn. Không tự sinh split thay thế.
+`full_train_epoch20_checkpoints.csv`. Ba file đã được xác nhận khớp hash trong frozen pilot. Giữ nguyên split gốc.
+
+Nếu đã train ba seed full20 mới, tạo audit directory mới từ hai manifest gốc và
+checkpoint epoch 20 vừa sinh. Dùng thư mục này cho **cả hai** lệnh `plan` bên dưới.
+Máy mới có thể thay `--audit "$AUDIT"` bằng `--raw "$RAW"` để tạo lại manifest
+từ metadata của dataset đã pin.
 
 ```bash
-read -r -p 'Đường dẫn audit directory gốc: ' AUDIT
+python -m scripts.SCRIPT_PROJECT.prepare_crossfit_audit \
+  --audit "$AUDIT" --runs "$FULL_NEW" --out "$OUT/05_audit_from_new_runs"
+export AUDIT="$OUT/05_audit_from_new_runs"
+```
+
+`FULL_NEW` là thư mục cha chứa các run SMA 20 epoch mới ở bước 03, được đặt tên
+`<tên thư mục cha>-seed{42,43,44}`. Các manifest split được giữ nguyên byte.
+Planner sẽ kiểm checkpoint mới theo config và hash mới.
+
+```bash
 test -f "$AUDIT/proposed_train_crossfit_manifest.json"
 test -f "$AUDIT/proposed_validation_scope.json"
 test -f "$AUDIT/full_train_epoch20_checkpoints.csv"
@@ -511,6 +527,6 @@ GEOID vẫn chưa được triển khai. Stub `evaluate.py` chỉ báo lỗi đ�
 `report_runs runs` tổng hợp run directories; `report_runs ablation` tạo báo cáo
 ablation. CI và notebooks đã dùng lệnh mới. Tất cả CLI có `--help`.
 
-Thiếu historical artifacts, exact source snapshots, full 20-epoch test observations
-và external audit manifests là giới hạn tái lập thật sự. Xem danh sách trạng thái
-và kiểm tra đã chạy tại [audit](../../docs/SCRIPTS_REFACTOR.md).
+Checkout dùng các artifact và audit manifests bên ngoài Git. Xem [kiểm tra trên
+máy nghiên cứu](../../docs/KURO_REPRODUCTION.md) và [audit refactor](../../docs/SCRIPTS_REFACTOR.md)
+để biết giới hạn source snapshot và coverage test 20 epoch.

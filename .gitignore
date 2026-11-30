@@ -4,6 +4,7 @@ checkpoints/
 outputs/
 mlruns/
 mlartifacts/
+mlflow_artifacts/
 *.db
 *.sqlite*
 .env
